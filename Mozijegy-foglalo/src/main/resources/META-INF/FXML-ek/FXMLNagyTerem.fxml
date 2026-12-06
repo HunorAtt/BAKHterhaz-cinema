@@ -19,7 +19,7 @@
 
 <StackPane prefHeight="650.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controllers.Probe_controller">
    <children>
-      <AnchorPane fx:id="filmPoszterImageView" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="650.0" prefWidth="1000.0" style="-fx-background-color: rgb(220,220,220,);">
+      <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="650.0" prefWidth="1000.0" style="-fx-background-color: rgb(220,220,220,);">
          <children>
             <HBox alignment="CENTER_LEFT" prefHeight="95.0" prefWidth="1000.0" spacing="15.0" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-width: 0 0 1 0;">
                <padding>
@@ -96,7 +96,7 @@
                         </Label>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep1251" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -108,7 +108,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep1111" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -120,7 +120,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep1311" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -132,7 +132,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep1411" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -144,7 +144,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep11011" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -156,80 +156,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep1911" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Region prefHeight="200.0" prefWidth="60.0" />
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fx:id="szekKep1811" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fx:id="szekKep1711" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fx:id="szekKep1211" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fx:id="szekKep1221" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fx:id="szekKep1231" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fx:id="szekKep1241" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -242,7 +169,7 @@
                         <Region prefHeight="200.0" prefWidth="60.0" />
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep12512" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -254,7 +181,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep12513" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -266,7 +193,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep12514" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -278,7 +205,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep12515" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -290,7 +217,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep12516" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -302,7 +229,80 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep12511" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Region prefHeight="200.0" prefWidth="60.0" />
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -327,7 +327,7 @@
                         </Label>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep12511" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -339,7 +339,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep11111" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -363,7 +363,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep14111" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -387,7 +387,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep19111" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -400,7 +400,7 @@
                         <Region prefHeight="200.0" prefWidth="60.0" />
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep18111" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -424,7 +424,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep12111" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -448,7 +448,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep12311" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -557,7 +557,7 @@
                            </font></Label>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep12511" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -569,7 +569,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep11112" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -581,7 +581,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep13112" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -605,7 +605,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep110112" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -642,7 +642,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep17112" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -666,7 +666,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep12212" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -690,7 +690,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep12412" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -787,7 +787,7 @@
                            </font></Label>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep12511" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -799,7 +799,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep11113" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -823,7 +823,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep14113" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -847,7 +847,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep19113" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -860,7 +860,7 @@
                         <Region prefHeight="200.0" prefWidth="60.0" />
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep18113" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -884,7 +884,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep12113" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -908,7 +908,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep12313" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -1017,7 +1017,7 @@
                            </font></Label>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep12511" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -1029,7 +1029,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep11114" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -1041,7 +1041,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep13114" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -1065,7 +1065,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep110114" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -1090,7 +1090,7 @@
                         <Region prefHeight="200.0" prefWidth="60.0" />
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep18114" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -1114,7 +1114,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep12114" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -1138,7 +1138,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep12314" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -1247,7 +1247,7 @@
                            </font></Label>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep12511" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -1271,7 +1271,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep13115" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -1283,7 +1283,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep14115" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -1295,7 +1295,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep110115" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -1320,7 +1320,7 @@
                         <Region prefHeight="200.0" prefWidth="60.0" />
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep18115" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -1332,7 +1332,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep17115" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -1356,7 +1356,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep12215" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -1380,7 +1380,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep12415" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -1477,7 +1477,7 @@
                            </font></Label>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep12511" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -1489,7 +1489,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep11116" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -1501,7 +1501,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep13116" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -1513,7 +1513,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep14116" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -1525,7 +1525,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep110116" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -1537,7 +1537,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep19116" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -1550,7 +1550,7 @@
                         <Region prefHeight="200.0" prefWidth="60.0" />
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep18116" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -1574,7 +1574,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep12116" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
@@ -1598,7 +1598,7 @@
                         </Button>
                         <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
                            <graphic>
-                              <ImageView fx:id="szekKep12316" fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../kepek/zoldSzek.png" />
                                  </image>
