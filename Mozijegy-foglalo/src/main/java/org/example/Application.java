@@ -12,7 +12,7 @@ public class Application extends javafx.application.Application {
             Parent root = FXMLLoader.load(getClass().getResource("/META-INF/FXML-ek/FXMLNagyTerem.fxml"));
 
             primaryStage.setTitle("Mozijegy Foglaló");
-            primaryStage.setScene(new Scene(root, 800, 600));
+            primaryStage.setScene(new Scene(root, 1000, 650));
             primaryStage.show();
         }
 
