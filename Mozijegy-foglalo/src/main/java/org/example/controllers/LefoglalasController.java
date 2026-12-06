@@ -27,7 +27,7 @@ public class LefoglalasController {
     }
     @FXML
     void VisszaGomb(ActionEvent event) throws IOException {
-        Parent regiKep = FXMLLoader.load(getClass().getResource("/META-INF/FXML-ek/FXMLMoziJegyFoglalas.fxml"));
+        Parent regiKep = FXMLLoader.load(getClass().getResource("/META-INF/FXML-ek/FXMLNagyTerem.fxml"));
 
         JegySzam.getScene().setRoot(regiKep);
     }
