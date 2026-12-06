@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.geometry.Rectangle2D?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
@@ -9,528 +10,898 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.QuadCurve?>
 <?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
 
-<StackPane xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controllers.Probe_controller">
+<StackPane prefHeight="650.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controllers.Probe_controller">
    <children>
-      <AnchorPane fx:id="filmPoszterImageView" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: rgb(220,220,220,);">
+      <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="650.0" prefWidth="1000.0" style="-fx-background-color: rgb(220,220,220,);">
          <children>
-            <Pane layoutX="72.0" layoutY="178.0" prefHeight="155.0" prefWidth="455.0">
+            <HBox alignment="CENTER_LEFT" prefHeight="95.0" prefWidth="1000.0" spacing="15.0" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-width: 0 0 1 0;">
+               <padding>
+                  <Insets bottom="10.0" left="25.0" right="25.0" top="10.0" />
+               </padding>
                <children>
-                  <HBox fx:id="ElsoSor" layoutX="14.0" layoutY="14.0" prefHeight="33.0" prefWidth="439.0" spacing="15.0">
+                  <ImageView fx:id="filmPoszterImageView" fitHeight="135.0" fitWidth="95.0" pickOnBounds="true" preserveRatio="true">
+                     <effect>
+                        <DropShadow />
+                     </effect>
+                  </ImageView>
+                  <VBox prefHeight="118.0" prefWidth="413.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-      
-      
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
+                        <HBox alignment="CENTER" maxWidth="-Infinity" prefHeight="113.0" prefWidth="366.0" spacing="5.0" VBox.vgrow="ALWAYS">
+                           <children>
+                              <Label prefHeight="30.0" prefWidth="150.0" style="-fx-text-fill: #0f172a;" text="Film címe:">
+                                 <font>
+                                    <Font name="System Bold" size="20.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="filmCimLabel" prefHeight="113.0" prefWidth="254.0" style="-fx-text-fill: #0f172a;" wrapText="true">
+                                 <font>
+                                    <Font name="System Bold" size="20.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </HBox>
+                        <HBox prefHeight="18.0" prefWidth="138.0" spacing="5.0">
+                           <children>
+                              <Label prefHeight="20.0" prefWidth="122.0" style="-fx-text-fill: #475569;" text="Vetítés időpontja:">
+                                 <font>
+                                    <Font name="System Bold" size="14.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="idopontLabel" prefHeight="20.0" prefWidth="98.0" style="-fx-text-fill: #0f172a;">
+                                 <font>
+                                    <Font name="System Bold" size="14.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </HBox>
                      </children>
-                  </HBox>
-                  <HBox fx:id="ElsoSor1" layoutX="14.0" layoutY="61.0" prefHeight="33.0" prefWidth="439.0" spacing="15.0">
+                  </VBox>
+                  <Region prefHeight="118.0" prefWidth="198.0" />
+                  <HBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="118.0" prefWidth="321.0" spacing="8.0" style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-background-radius: 8; -fx-border-radius: 8;">
                      <children>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                     </children>
-                  </HBox>
-                  <HBox fx:id="ElsoSor2" layoutX="14.0" layoutY="108.0" prefHeight="33.0" prefWidth="439.0" spacing="15.0">
-                     <children>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
-                           <graphic>
-                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../kepek/zoldSzek.png" />
-                                 </image>
-                                 <viewport>
-                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
-                                 </viewport>
-                              </ImageView>
-                           </graphic>
-                        </Button>
+                        <ImageView fitHeight="12.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../kepek/ticket.png" />
+                           </image>
+                        </ImageView>
+                        <Label prefHeight="20.0" prefWidth="164.0" style="-fx-text-fill: #1e293b;" text="Lefoglalt jegyek száma:">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="pontok" prefHeight="17.0" prefWidth="20.0" style="-fx-text-fill: #0f172a;" text=" 0">
+                           <font>
+                              <Font name="System Bold" size="15.0" />
+                           </font>
+                        </Label>
                      </children>
                   </HBox>
                </children>
-            </Pane>
-            <ImageView fitHeight="118.0" fitWidth="86.0" layoutX="257.0" layoutY="3.0" pickOnBounds="true" preserveRatio="true">
-               <effect>
-                  <DropShadow />
-               </effect>
-            </ImageView>
-            <Label layoutX="46.0" layoutY="182.0" prefHeight="17.0" prefWidth="11.0" text="1" />
-            <Label layoutX="47.0" layoutY="245.0" prefHeight="17.0" prefWidth="11.0" text="2" />
-            <Label layoutX="46.0" layoutY="311.0" prefHeight="17.0" prefWidth="11.0" text="3" />
-            <Label layoutX="534.0" layoutY="180.0" prefHeight="17.0" prefWidth="11.0" text="1" />
-            <Label layoutX="535.0" layoutY="244.0" prefHeight="17.0" prefWidth="11.0" text="2" />
-            <Label layoutX="536.0" layoutY="309.0" prefHeight="17.0" prefWidth="11.0" text="3" />
-            <QuadCurve controlX="-31.4000244140625" controlY="-54.00001525878906" endX="201.79998779296875" endY="-1.52587890625E-5" fill="#717c8600" layoutX="329.0" layoutY="158.0" startX="-259.0" startY="-1.52587890625E-5" stroke="#0000008e" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeWidth="5.0" />
-            <Label layoutX="281.0" layoutY="136.0" text="Vászon" />
-            <HBox layoutX="111.0" layoutY="347.0" prefHeight="18.0" prefWidth="125.0">
+            </HBox>
+            <VBox alignment="CENTER" layoutY="219.0" prefHeight="273.0" prefWidth="1000.0" spacing="15.0" AnchorPane.topAnchor="219.0">
+               <children>
+                  <HBox fx:id="ElsoSor" alignment="CENTER" prefHeight="33.0" prefWidth="439.0" spacing="15.0">
+                     <children>
+                        <Label text="1.">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Label>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Region prefHeight="200.0" prefWidth="60.0" />
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Label text="1.">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font></Label>
+                     </children>
+                  </HBox>
+                  <HBox fx:id="MasodikSor" alignment="CENTER" prefHeight="33.0" prefWidth="439.0" spacing="15.0">
+                     <children>
+                        <Label text="2.">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Label>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Region prefHeight="200.0" prefWidth="60.0" />
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Label text="2.">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font></Label>
+                     </children>
+                  </HBox>
+                  <HBox fx:id="HarmadikSor" alignment="CENTER" prefHeight="33.0" prefWidth="439.0" spacing="15.0">
+                     <children>
+                        <Label text="3.">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font></Label>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Region prefHeight="200.0" prefWidth="60.0" />
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Label text="3.">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font></Label>
+                     </children>
+                  </HBox>
+                  <HBox fx:id="NegyedikSor" alignment="CENTER" prefHeight="33.0" prefWidth="439.0" spacing="15.0">
+                     <children>
+                        <Label text="4.">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font></Label>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Region prefHeight="200.0" prefWidth="60.0" />
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#SzekLefoglalas" prefHeight="28.0" prefWidth="22.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="29.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../kepek/zoldSzek.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D height="250.0" minX="210.0" minY="70.0" width="250.0" />
+                                 </viewport>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Label text="4.">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font></Label>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            <QuadCurve controlX="145.0" controlY="-66.0" endX="492.0" endY="-16.0" fill="#717c8600" layoutX="360.0" layoutY="247.0" startX="-211.0" startY="-16.0" stroke="#0000008e" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeWidth="5.0" />
+            <Label layoutX="481.0" layoutY="210.0" text="Vászon" />
+            <HBox layoutX="111.0" layoutY="347.0" prefHeight="18.0" prefWidth="125.0" />
+            <HBox layoutX="237.0" layoutY="347.0" prefHeight="18.0" prefWidth="125.0" />
+            <HBox layoutX="363.0" layoutY="347.0" prefHeight="18.0" prefWidth="125.0" />
+            <Button alignment="CENTER" layoutX="903.0" layoutY="600.0" mnemonicParsing="false" onAction="#LefoglaltniAHelyet" prefHeight="26.0" prefWidth="73.0" style="-fx-background-color: rgb(50,135,200); -fx-text-fill: #ffffff; -fx-background-radius: 6; -fx-cursor: hand;" text="Tovább" textAlignment="CENTER" textFill="WHITE" textOverrun="CENTER_ELLIPSIS">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font></Button>
+            <Button layoutX="14.0" layoutY="599.0" mnemonicParsing="false" style="-fx-background-color: #ffffff; -fx-border-color: #cbd5e1; -fx-background-radius: 6; -fx-border-radius: 6;" text="Vissza">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font></Button>
+            <HBox alignment="CENTER" layoutX="72.0" layoutY="547.0" prefHeight="20.0" prefWidth="867.0" spacing="200.0">
                <children>
                   <Label text="Szabad hely (zöld)">
                      <graphic>
                         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2b9630" height="16.0" stroke="BLACK" strokeType="INSIDE" width="15.0" />
                      </graphic>
+                     <font>
+                        <Font size="14.0" />
+                     </font>
                   </Label>
-               </children>
-            </HBox>
-            <HBox layoutX="237.0" layoutY="347.0" prefHeight="18.0" prefWidth="125.0">
-               <children>
                   <Label text="Kijelölt hely (piros)">
                      <graphic>
                         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#9c231f" height="16.0" stroke="BLACK" strokeType="INSIDE" width="15.0" />
                      </graphic>
+                     <font>
+                        <Font size="14.0" />
+                     </font>
                   </Label>
-               </children>
-            </HBox>
-            <HBox layoutX="363.0" layoutY="347.0" prefHeight="18.0" prefWidth="125.0">
-               <children>
-                  <Label text="Foglalt hely (szürke)">
+                  <Label prefHeight="33.0" prefWidth="154.0" text="Foglalt hely (szürke)">
                      <graphic>
                         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#b7afaf" height="16.0" stroke="BLACK" strokeType="INSIDE" width="15.0" />
                      </graphic>
+                     <font>
+                        <Font size="14.0" />
+                     </font>
                   </Label>
-               </children>
-            </HBox>
-            <Button alignment="CENTER" layoutX="510.0" layoutY="362.0" mnemonicParsing="false" onAction="#LefoglaltniAHelyet" prefHeight="26.0" prefWidth="73.0" style="-fx-background-color: rgb(50,135,200);" text="Tovább" textAlignment="CENTER" textFill="WHITE" textOverrun="CENTER_ELLIPSIS" />
-            <Button layoutX="10.0" layoutY="362.0" mnemonicParsing="false" text="Vissza" />
-            <HBox layoutX="367.0" layoutY="59.0" prefHeight="18.0" prefWidth="138.0" spacing="5.0">
-               <children>
-                  <Label prefHeight="17.0" prefWidth="98.0" text="Vetítés időpontja:" />
-                  <Label fx:id="idopontLabel" prefHeight="18.0" prefWidth="34.0" />
-               </children>
-            </HBox>
-            <HBox layoutX="52.0" layoutY="44.0" prefHeight="18.0" prefWidth="156.0">
-               <children>
-                  <Label text="Lefoglalt jegyek száma:" />
-                  <Label fx:id="pontok" prefHeight="17.0" prefWidth="20.0" text=" 0" />
-               </children>
-            </HBox>
-            <ImageView fitHeight="12.0" fitWidth="21.0" layoutX="24.0" layoutY="47.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../kepek/ticket.png" />
-               </image>
-            </ImageView>
-            <HBox layoutX="367.0" layoutY="26.0" prefHeight="18.0" prefWidth="224.0" spacing="5.0">
-               <children>
-                  <Label text="Film címe:" />
-                  <Label fx:id="filmCimLabel" maxWidth="166.0" prefHeight="18.0" prefWidth="166.0" wrapText="true" />
                </children>
             </HBox>
          </children>
