@@ -3,65 +3,98 @@ package org.example.controllers;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.DateCell;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.Pane;
 import org.example.Backend;
 import org.example.model.Movie;
+import org.example.model.Room;
 import org.example.model.Screening;
 import org.example.repository.MovieRepository;
+import org.example.repository.RoomRepository;
 import org.example.repository.ScreeningRepository;
 
 import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.Optional;
 
-/**
- * A filmválasztó képernyő kontrollere.
- */
 public class filmValasztoController {
 
     @FXML
     private DatePicker datumValaszto;
 
-    /**
-     * A "Jegyfoglalás" gomb: a kártya filmjéből, a kiválasztott napból és időpontból megkeresi
-     * az adatbázisban a vetítést. Egyelőre a konzolra írja a találatot.
-     *
-     * @param event a gomb eseménye
-     */
+    @FXML
+    public void initialize() {
+        datumValaszto.setValue(LocalDate.now());
+        datumValaszto.setEditable(false);
+        datumValaszto.setDayCellFactory(picker -> new DateCell() {
+            @Override
+            public void updateItem(LocalDate nap, boolean ures) {
+                super.updateItem(nap, ures);
+                setDisable(ures || nap.isBefore(LocalDate.now()));
+            }
+        });
+    }
+
     @FXML
     void jegyfoglalas(ActionEvent event) {
         Pane kartya = (Pane) ((Button) event.getSource()).getParent();
         String cim = kartyaCime(kartya);
-        Optional<LocalTime> ido = kivalasztottIdopont(kartya);
-        if (ido.isEmpty()) {
-            System.out.println("Válassz időpontot ehhez a filmhez: " + cim);
+
+        Optional<ToggleButton> gomb = kivalasztottGomb(kartya);
+        if (gomb.isEmpty()) {
+            figyelmeztetes("Válassz időpontot ehhez a filmhez: " + cim);
             return;
         }
-        LocalDate nap = datumValaszto.getValue() != null ? datumValaszto.getValue() : LocalDate.now();
 
-        Optional<Screening> vetites = vetitesKeresese(
-                Backend.get(MovieRepository.class), Backend.get(ScreeningRepository.class), cim, nap, ido.get());
+        LocalDate nap = datumValaszto.getValue();
+        if (nap == null) {
+            figyelmeztetes("Válassz dátumot!");
+            return;
+        }
+
+        LocalTime ido = LocalTime.parse(gomb.get().getText().trim());
+        boolean nagyTerem = nagyTeremE(gomb.get());
+
+        MovieRepository filmek = Backend.get(MovieRepository.class);
+        ScreeningRepository vetitesek = Backend.get(ScreeningRepository.class);
+        RoomRepository termek = Backend.get(RoomRepository.class);
+
+        Optional<Screening> vetites = vetitesKeresese(filmek, vetitesek, cim, nap, ido);
+
+        if (vetites.isEmpty()) {
+            vetites = vetitesLetrehozasa(filmek, vetitesek, termek, cim, nap, ido, nagyTerem);
+        }
 
         if (vetites.isPresent()) {
             teremmegnyitasa(vetites.get());
         } else {
-            System.out.println("Nincs ilyen vetítés: " + cim + ", " + nap + " " + ido.get());
+            figyelmeztetes("A vetítést nem sikerült létrehozni:\n"
+                    + cim + ", " + nap + " " + ido);
         }
     }
 
-    /**
-     * Megnyitja a vetítés termének képernyőjét, és átadja neki a vetítést.
-     *
-     * @param vetites a kiválasztott vetítés
-     */
+    private Optional<Screening> vetitesLetrehozasa(MovieRepository filmek, ScreeningRepository vetitesek,
+                                                   RoomRepository termek, String cim, LocalDate nap,
+                                                   LocalTime ido, boolean nagyTerem) {
+        Optional<Movie> film = filmKeresese(filmek, cim);
+        Optional<Room> terem = teremKeresese(termek, nagyTerem);
+        if (film.isEmpty() || terem.isEmpty()) {
+            return Optional.empty();
+        }
+        Screening uj = new Screening(film.get(), terem.get(), LocalDateTime.of(nap, ido));
+        vetitesek.save(uj);
+        return Optional.of(uj);
+    }
+
     private void teremmegnyitasa(Screening vetites) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(teremFxml(vetites)));
@@ -70,38 +103,22 @@ public class filmValasztoController {
             teremController.vetitesBeallitasa(vetites);
             datumValaszto.getScene().setRoot(ujNezet);
         } catch (IOException e) {
-            throw new UncheckedIOException(e);
+            e.printStackTrace();
+            figyelmeztetes("A terem képernyőjét nem sikerült betölteni: " + e.getMessage());
         }
     }
 
-    /**
-     * A vetítés termének FXML fájlja: a "Nagy terem" a nagy terem képernyőjét kapja,
-     * minden más terem a kis terem képernyőjét.
-     *
-     * @param vetites a vetítés
-     * @return az FXML elérési útja
-     */
     static String teremFxml(Screening vetites) {
-        return "Nagy terem".equals(vetites.getRoom().getName())
+        String nev = vetites.getRoom().getName();
+        boolean nagy = nev != null && nev.trim().toLowerCase().startsWith("nagy");
+        return nagy
                 ? "/META-INF/FXML-ek/FXMLNagyTerem.fxml"
                 : "/META-INF/FXML-ek/FXMLKisTerem.fxml";
     }
 
-    /**
-     * Megkeresi a vetítést az adatbázisban.
-     *
-     * @param filmek    a filmek repository-ja
-     * @param vetitesek a vetítések repository-ja
-     * @param cim       a film címe
-     * @param nap       a nap
-     * @param ido       a kezdési időpont
-     * @return a vetítés, ha létezik
-     */
     static Optional<Screening> vetitesKeresese(MovieRepository filmek, ScreeningRepository vetitesek,
                                                String cim, LocalDate nap, LocalTime ido) {
-        Optional<Movie> film = filmek.findAll().stream()
-                .filter(f -> f.getTitle().equals(cim))
-                .findFirst();
+        Optional<Movie> film = filmKeresese(filmek, cim);
         if (film.isEmpty()) {
             return Optional.empty();
         }
@@ -113,12 +130,28 @@ public class filmValasztoController {
                 .findFirst();
     }
 
-    /**
-     * A film kártyájának címe: a kártya első közvetlen címkéje, szóközök nélkül.
-     *
-     * @param kartya a film kártyája
-     * @return a film címe
-     */
+    private static Optional<Movie> filmKeresese(MovieRepository filmek, String cim) {
+        String keresett = cimNormalizalas(cim);
+        return filmek.findAll().stream()
+                .filter(f -> cimNormalizalas(f.getTitle()).equals(keresett))
+                .findFirst();
+    }
+
+    private static Optional<Room> teremKeresese(RoomRepository termek, boolean nagyTerem) {
+        return termek.findAll().stream()
+                .filter(t -> nagyTeremNev(t.getName()) == nagyTerem)
+                .findFirst();
+    }
+
+    private static boolean nagyTeremNev(String nev) {
+        return nev != null && nev.trim().toLowerCase().startsWith("nagy");
+    }
+
+    private static boolean nagyTeremE(ToggleButton gomb) {
+        String id = gomb.getId();
+        return id != null && id.toLowerCase().contains("nagy");
+    }
+
     static String kartyaCime(Pane kartya) {
         for (Node gyerek : kartya.getChildren()) {
             if (gyerek instanceof Label cimke) {
@@ -128,18 +161,27 @@ public class filmValasztoController {
         return "";
     }
 
-    /**
-     * A kártyán kiválasztott időpont-gomb ideje.
-     *
-     * @param kartya a film kártyája
-     * @return az időpont, ha van kiválasztva
-     */
-    static Optional<LocalTime> kivalasztottIdopont(Pane kartya) {
+    static Optional<ToggleButton> kivalasztottGomb(Pane kartya) {
         for (Node gomb : kartya.lookupAll(".idpont-chip")) {
             if (gomb instanceof ToggleButton t && t.isSelected()) {
-                return Optional.of(LocalTime.parse(t.getText().trim()));
+                return Optional.of(t);
             }
         }
         return Optional.empty();
+    }
+
+    static Optional<LocalTime> kivalasztottIdopont(Pane kartya) {
+        return kivalasztottGomb(kartya).map(t -> LocalTime.parse(t.getText().trim()));
+    }
+
+    private static String cimNormalizalas(String cim) {
+        return cim == null ? "" : cim.replace('–', '-').replace('—', '-')
+                .replaceAll("\\s+", " ").trim().toLowerCase();
+    }
+
+    private void figyelmeztetes(String uzenet) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION, uzenet);
+        alert.setHeaderText(null);
+        alert.showAndWait();
     }
 }
