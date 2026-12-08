@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.text.Font?>
+
+
+<BorderPane prefHeight="650.0" prefWidth="1010.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controllers.AdminController">
+   <top>
+      <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1 0;" BorderPane.alignment="CENTER_LEFT">
+         <padding>
+            <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+         </padding>
+         <children>
+            <Button fx:id="visszaGomb" mnemonicParsing="false" onAction="#visszaAMusorhoz" prefHeight="25.0" prefWidth="142.0" text="👈Vissza a műsorhoz" />
+            <Region prefHeight="69.0" prefWidth="133.0" HBox.hgrow="ALWAYS" />
+            <Label prefHeight="27.0" prefWidth="370.0" text="Mozi Jegyfoglaló — Adminisztrációs felület">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Label>
+            <Region prefHeight="69.0" prefWidth="151.0" HBox.hgrow="ALWAYS" />
+            <Label prefHeight="17.0" prefWidth="126.0" text="Bejelentkezve: Admin">
+               <font>
+                  <Font size="13.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
+   </top>
+</BorderPane>
