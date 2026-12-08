@@ -22,13 +22,13 @@
          </padding>
          <children>
             <Region prefHeight="69.0" prefWidth="133.0" HBox.hgrow="ALWAYS" />
-            <Label prefHeight="27.0" prefWidth="370.0" text="Mozi Jegyfoglaló — Adminisztrációs felület">
+            <Label prefHeight="27.0" prefWidth="470.0" text="Mozi Jegyfoglaló — Adminisztrációs felület">
                <font>
                   <Font name="System Bold" size="18.0" />
                </font>
             </Label>
             <Region prefHeight="69.0" prefWidth="151.0" HBox.hgrow="ALWAYS" />
-            <Label prefHeight="17.0" prefWidth="126.0" text="Bejelentkezve: Admin">
+            <Label prefHeight="17.0" prefWidth="160.0" text="Bejelentkezve: Admin">
                <font>
                   <Font size="13.0" />
                </font>
@@ -51,24 +51,28 @@
                               <Font name="System Bold" size="16.0" />
                            </font>
                         </Label>
-                        <HBox prefHeight="30.0" prefWidth="980.0">
+                        <HBox prefHeight="30.0" prefWidth="980.0" spacing="10.0">
                            <children>
-                              <TextField fx:id="foglalasKeresoField" prefHeight="25.0" prefWidth="1039.0" promptText="Keresés név vagy film szerint..." />
+                              <TextField fx:id="foglalasKeresoField" prefHeight="25.0" prefWidth="1039.0" promptText="Keresés név vagy film szerint..." HBox.hgrow="ALWAYS" />
+                              <Button minWidth="-Infinity" mnemonicParsing="false" onAction="#frissitesGomb" text="Frissítés" />
                            </children>
                         </HBox>
-                        <TableView prefHeight="453.0" prefWidth="980.0">
+                        <TableView fx:id="foglalasokTabla" prefHeight="453.0" prefWidth="980.0" VBox.vgrow="ALWAYS">
                           <columns>
-                            <TableColumn prefWidth="171.0" text="Név" />
-                            <TableColumn prefWidth="165.0" text="Email" />
-                              <TableColumn minWidth="4.0" prefWidth="289.0" text="Film" />
-                              <TableColumn prefWidth="92.0" text="Időpont" />
-                              <TableColumn minWidth="0.0" prefWidth="150.0" text="Terem" />
-                              <TableColumn minWidth="0.0" prefWidth="112.0" text="Lefoglalt székek" />
+                            <TableColumn fx:id="colKod" prefWidth="80.0" text="Kód" />
+                            <TableColumn fx:id="colNev" prefWidth="105.0" text="Név" />
+                            <TableColumn fx:id="colEmail" prefWidth="140.0" text="Email" />
+                            <TableColumn fx:id="colFilm" prefWidth="190.0" text="Film" />
+                            <TableColumn fx:id="colIdopont" prefWidth="135.0" text="Időpont" />
+                            <TableColumn fx:id="colTerem" prefWidth="90.0" text="Terem" />
+                            <TableColumn fx:id="colSzekek" prefWidth="140.0" text="Lefoglalt székek" />
+                            <TableColumn fx:id="colOsszeg" prefWidth="70.0" text="Összeg" />
                           </columns>
                         </TableView>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
+                        <HBox alignment="CENTER_LEFT" prefHeight="30.0" prefWidth="200.0" spacing="15.0">
                            <children>
-                              <Button mnemonicParsing="false" style="-fx-background-color: #2d88d8; -fx-background-radius: 6;" text="Kijelölt foglalás törlése" textFill="WHITE" />
+                              <Button mnemonicParsing="false" onAction="#foglalasTorlese" style="-fx-background-color: #2d88d8; -fx-background-radius: 6;" text="Kijelölt foglalás törlése" textFill="WHITE" />
+                              <Label fx:id="foglalasDarabLabel" text="0 foglalás" />
                            </children>
                         </HBox>
                      </children>
