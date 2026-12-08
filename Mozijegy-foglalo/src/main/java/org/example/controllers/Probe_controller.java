@@ -3,34 +3,49 @@ package org.example.controllers;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.control.Button;
-import javafx.scene.Parent;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.VBox;
 import org.example.model.Screening;
 
 import java.io.IOException;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
 
-public  class Probe_controller {
+/**
+ * A nagy és a kis terem képernyőjének kontrollere (helyfoglalás).
+ */
+public class Probe_controller {
 
-        public int lefoglaltSzekekSzama = 0;
+    @FXML
+    private Label pontok;
 
-        @FXML
-        private Label pontok;
+    @FXML
+    private Label filmCimLabel;
 
-        @FXML
-        private Label filmCimLabel;
+    @FXML
+    private Label idopontLabel;
 
-        @FXML
-        private Label idopontLabel;
+    @FXML
+    private ImageView filmPoszterImageView;
 
-        @FXML
-        private ImageView filmPoszterImageView;
+    /** A székeket tartalmazó sorok szülője (soronként egy HBox). */
+    @FXML
+    private VBox szekSorok;
 
-        private Screening vetites;
+    private Screening vetites;
+
+    /** A bekattintott székek (sor, oszlop) a kattintás sorrendjében. */
+    private final Set<FoglalasAllapot.Szek> kivalasztottSzekek = new LinkedHashSet<>();
 
     /**
      * Átveszi a kiválasztott vetítést, és kitölti vele a képernyő fejlécét:
@@ -41,50 +56,103 @@ public  class Probe_controller {
     public void vetitesBeallitasa(Screening vetites) {
         this.vetites = vetites;
         filmCimLabel.setText(vetites.getMovie().getTitle());
-        idopontLabel.setText(vetites.getStartTime().format(DateTimeFormatter.ofPattern("yyyy. MM. dd. HH:mm")));        filmPoszterImageView.setImage(new Image(
+        idopontLabel.setText(vetites.getStartTime().format(DateTimeFormatter.ofPattern("yyyy. MM. dd. HH:mm")));
+        filmPoszterImageView.setImage(new Image(
                 getClass().getResource("/META-INF/kepek/" + vetites.getMovie().getPosterFile()).toExternalForm()));
     }
 
+    /**
+     * Visszaállítja a korábban elmentett állapotot: a vetítést és a bekattintott székeket.
+     * A "Vissza" gomb használja a foglalási űrlapról.
+     *
+     * @param allapot a mentett állapot
+     */
+    public void allapotVisszaallitasa(FoglalasAllapot allapot) {
+        vetitesBeallitasa(allapot.getVetites());
+        kivalasztottSzekek.clear();
+        for (FoglalasAllapot.Szek szek : allapot.getSzekek()) {
+            ImageView kep = szekKepe(szek);
+            if (kep != null) {
+                kijeloltreAllit(kep);
+                kivalasztottSzekek.add(szek);
+            }
+        }
+        szamlaloFrissitese();
+    }
 
+    /** "Tovább": átlép a foglalási űrlapra, és magával viszi a vetítést és a székeket. */
     @FXML
     void LefoglaltniAHelyet(ActionEvent event) throws IOException {
-       FXMLLoader loader = new FXMLLoader(getClass().getResource("/META-INF/FXML-ek/Lefoglalas.fxml"));
-
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/META-INF/FXML-ek/Lefoglalas.fxml"));
         Parent ujNezet = loader.load();
 
         LefoglalasController masikController = loader.getController();
-
-        masikController.adatAtadas(lefoglaltSzekekSzama);
+        masikController.adatAtadas(new FoglalasAllapot(vetites, kivalasztottSzekek));
 
         pontok.getScene().setRoot(ujNezet);
-
     }
 
-        @FXML
-        void SzekLefoglalas(ActionEvent event) {
+    /** "Vissza": visszalép a filmválasztóhoz. */
+    @FXML
+    void VisszaGomb(ActionEvent event) throws IOException {
+        Parent filmValaszto = FXMLLoader.load(getClass().getResource("/META-INF/FXML-ek/FXMLFilmValaszto.fxml"));
+        pontok.getScene().setRoot(filmValaszto);
+    }
 
-            Button melyikGomb = (Button) event.getSource();
-            ImageView aktualisSzek = (ImageView) melyikGomb.getGraphic();
-            if (aktualisSzek.getEffect() == null)
-            {
-                ColorAdjust foglalt = new ColorAdjust();
-                foglalt.setHue(-0.69);
-                foglalt.setBrightness(0.21);
-                foglalt.setSaturation(0.47);
-                aktualisSzek.setEffect(foglalt);
-                lefoglaltSzekekSzama++;
-                pontok.setText(" "+lefoglaltSzekekSzama);
-            }
-            else {
-                aktualisSzek.setEffect(null);
-                lefoglaltSzekekSzama--;
-                pontok.setText(" "+lefoglaltSzekekSzama);
+    @FXML
+    void SzekLefoglalas(ActionEvent event) {
+        Button melyikGomb = (Button) event.getSource();
+        ImageView aktualisSzek = (ImageView) melyikGomb.getGraphic();
+        FoglalasAllapot.Szek szek = szekHelye(melyikGomb);
 
-
-            }
-
-
-
+        if (aktualisSzek.getEffect() == null) {
+            kijeloltreAllit(aktualisSzek);
+            kivalasztottSzekek.add(szek);
+        } else {
+            aktualisSzek.setEffect(null);
+            kivalasztottSzekek.remove(szek);
         }
+        szamlaloFrissitese();
+    }
 
+    private void szamlaloFrissitese() {
+        pontok.setText(" " + kivalasztottSzekek.size());
+    }
+
+    private static void kijeloltreAllit(ImageView szekKep) {
+        ColorAdjust foglalt = new ColorAdjust();
+        foglalt.setHue(-0.69);
+        foglalt.setBrightness(0.21);
+        foglalt.setSaturation(0.47);
+        szekKep.setEffect(foglalt);
+    }
+
+    /** A gomb helye a teremben: a sor sorszáma a sorok között, az oszlop a sor gombjai között. */
+    private FoglalasAllapot.Szek szekHelye(Button gomb) {
+        Pane sor = (Pane) gomb.getParent();
+        int sorIndex = szekSorok.getChildren().indexOf(sor);
+        int oszlopIndex = szekGombok(sor).indexOf(gomb);
+        return new FoglalasAllapot.Szek(sorIndex, oszlopIndex);
+    }
+
+    private ImageView szekKepe(FoglalasAllapot.Szek szek) {
+        if (szek.sor() < 0 || szek.sor() >= szekSorok.getChildren().size()) {
+            return null;
+        }
+        List<Button> gombok = szekGombok((Pane) szekSorok.getChildren().get(szek.sor()));
+        if (szek.oszlop() < 0 || szek.oszlop() >= gombok.size()) {
+            return null;
+        }
+        return (ImageView) gombok.get(szek.oszlop()).getGraphic();
+    }
+
+    private static List<Button> szekGombok(Pane sor) {
+        List<Button> gombok = new ArrayList<>();
+        for (Node gyerek : sor.getChildren()) {
+            if (gyerek instanceof Button b) {
+                gombok.add(b);
+            }
+        }
+        return gombok;
+    }
 }

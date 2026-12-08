@@ -85,7 +85,7 @@
                   </HBox>
                </children>
             </HBox>
-            <VBox alignment="CENTER" layoutY="219.0" prefHeight="273.0" prefWidth="1000.0" spacing="15.0" AnchorPane.topAnchor="219.0">
+            <VBox fx:id="szekSorok" alignment="CENTER" layoutY="219.0" prefHeight="273.0" prefWidth="1000.0" spacing="15.0" AnchorPane.topAnchor="219.0">
                <children>
                   <HBox fx:id="ElsoSor" alignment="CENTER" prefHeight="33.0" prefWidth="439.0" spacing="15.0">
                      <children>
@@ -872,7 +872,7 @@
                <font>
                   <Font name="System Bold" size="14.0" />
                </font></Button>
-            <Button layoutX="14.0" layoutY="599.0" mnemonicParsing="false" style="-fx-background-color: #ffffff; -fx-border-color: #cbd5e1; -fx-background-radius: 6; -fx-border-radius: 6;" text="Vissza">
+            <Button layoutX="14.0" layoutY="599.0" mnemonicParsing="false" onAction="#VisszaGomb" style="-fx-background-color: #ffffff; -fx-border-color: #cbd5e1; -fx-background-radius: 6; -fx-border-radius: 6;" text="Vissza">
                <font>
                   <Font name="System Bold" size="14.0" />
                </font></Button>
