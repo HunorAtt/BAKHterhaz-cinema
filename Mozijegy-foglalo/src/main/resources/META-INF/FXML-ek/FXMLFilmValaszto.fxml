@@ -18,7 +18,7 @@
    <children>
       <StackPane prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #e0e0e0;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" spacing="15.0">
+            <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" spacing="15.0">
                <children>
                   <Label style="-fx-font-size: 30; -fx-font-weight: normal; -fx-text-fill: #222222;" text="Műsoron lévő filmek" textAlignment="CENTER" textFill="#1e293b">
                      <font>
@@ -28,8 +28,8 @@
                         <Insets />
                      </opaqueInsets>
                   </Label>
-                  <DatePicker prefHeight="26.0" prefWidth="256.0" />
-                  <HBox alignment="CENTER" prefHeight="100.0" spacing="20.0" VBox.vgrow="ALWAYS">
+                  <DatePicker fx:id="datumValaszto" />
+                  <HBox prefHeight="100.0" prefWidth="200.0" spacing="20.0">
                      <children>
                         <VBox prefHeight="222.0" prefWidth="200.0" spacing="8.0" style="-fx-background-radius: 15; -fx-background-color: white;">
                            <children>
@@ -78,7 +78,7 @@
                                        </padding>
                                     </ToggleButton>
                                  </children></HBox>
-                              <Button fx:id="elsoFilmFoglalas" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="26.0" prefWidth="203.0" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 5;" text="Jegyfoglalás" textAlignment="CENTER">
+                              <Button fx:id="elsoFilmFoglalas" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#jegyfoglalas" prefHeight="26.0" prefWidth="203.0" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 5;" text="Jegyfoglalás" textAlignment="CENTER">
                                  <font>
                                     <Font size="14.0" />
                                  </font></Button>
@@ -137,7 +137,7 @@
                                     </ToggleButton>
                                  </children>
                               </HBox>
-                              <Button fx:id="elsoFilmFoglalas1" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="26.0" prefWidth="203.0" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 5;" text="Jegyfoglalás" textAlignment="CENTER">
+                              <Button fx:id="elsoFilmFoglalas1" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#jegyfoglalas" prefHeight="26.0" prefWidth="203.0" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 5;" text="Jegyfoglalás" textAlignment="CENTER">
                                  <font>
                                     <Font size="14.0" />
                                  </font>
@@ -192,7 +192,7 @@
                                     </ToggleButton>
                                  </children>
                               </HBox>
-                              <Button fx:id="elsoFilmFoglalas2" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="26.0" prefWidth="203.0" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 5;" text="Jegyfoglalás" textAlignment="CENTER">
+                              <Button fx:id="elsoFilmFoglalas2" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#jegyfoglalas" prefHeight="26.0" prefWidth="203.0" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 5;" text="Jegyfoglalás" textAlignment="CENTER">
                                  <font>
                                     <Font size="14.0" />
                                  </font>
@@ -247,7 +247,7 @@
                                     </ToggleButton>
                                  </children>
                               </HBox>
-                              <Button fx:id="elsoFilmFoglalas3" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="26.0" prefWidth="203.0" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 5;" text="Jegyfoglalás" textAlignment="CENTER">
+                              <Button fx:id="elsoFilmFoglalas3" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#jegyfoglalas" prefHeight="26.0" prefWidth="203.0" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 5;" text="Jegyfoglalás" textAlignment="CENTER">
                                  <font>
                                     <Font size="14.0" />
                                  </font>

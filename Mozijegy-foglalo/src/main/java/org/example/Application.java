@@ -16,6 +16,22 @@ public class Application extends javafx.application.Application {
             primaryStage.show();
         }
 
+        /**
+         * Az ablak megjelenése előtt elindítja a backendet (adatbázis, kezdőadatok).
+         */
+        @Override
+        public void init() {
+            Backend.start();
+        }
+
+        /**
+         * Az ablak bezárásakor leállítja a backendet és lezárja az adatbázist.
+         */
+        @Override
+        public void stop() {
+            Backend.stop();
+        }
+
         public static void main(String[] args) {
             launch(args);
         }
