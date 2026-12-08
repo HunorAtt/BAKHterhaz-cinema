@@ -5,10 +5,14 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
 import javafx.scene.effect.ColorAdjust;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.control.Button;
 import javafx.scene.Parent;
+import org.example.model.Screening;
+
 import java.io.IOException;
+import java.time.format.DateTimeFormatter;
 
 public  class Probe_controller {
 
@@ -16,6 +20,31 @@ public  class Probe_controller {
 
         @FXML
         private Label pontok;
+
+        @FXML
+        private Label filmCimLabel;
+
+        @FXML
+        private Label idopontLabel;
+
+        @FXML
+        private ImageView filmPoszterImageView;
+
+        private Screening vetites;
+
+    /**
+     * Átveszi a kiválasztott vetítést, és kitölti vele a képernyő fejlécét:
+     * a film címét, a vetítés időpontját és a film posztert.
+     *
+     * @param vetites a kiválasztott vetítés
+     */
+    public void vetitesBeallitasa(Screening vetites) {
+        this.vetites = vetites;
+        filmCimLabel.setText(vetites.getMovie().getTitle());
+        idopontLabel.setText(vetites.getStartTime().format(DateTimeFormatter.ofPattern("HH:mm")));
+        filmPoszterImageView.setImage(new Image(
+                getClass().getResource("/META-INF/kepek/" + vetites.getMovie().getPosterFile()).toExternalForm()));
+    }
 
 
     @FXML

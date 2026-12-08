@@ -2,6 +2,8 @@ package org.example.controllers;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
@@ -14,6 +16,8 @@ import org.example.model.Screening;
 import org.example.repository.MovieRepository;
 import org.example.repository.ScreeningRepository;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.Optional;
@@ -47,12 +51,40 @@ public class filmValasztoController {
                 Backend.get(MovieRepository.class), Backend.get(ScreeningRepository.class), cim, nap, ido.get());
 
         if (vetites.isPresent()) {
-            Screening v = vetites.get();
-            System.out.println("Vetítés: id=" + v.getId() + ", film=" + v.getMovie().getTitle()
-                    + ", terem=" + v.getRoom().getName() + ", kezdés=" + v.getStartTime());
+            teremmegnyitasa(vetites.get());
         } else {
             System.out.println("Nincs ilyen vetítés: " + cim + ", " + nap + " " + ido.get());
         }
+    }
+
+    /**
+     * Megnyitja a vetítés termének képernyőjét, és átadja neki a vetítést.
+     *
+     * @param vetites a kiválasztott vetítés
+     */
+    private void teremmegnyitasa(Screening vetites) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(teremFxml(vetites)));
+            Parent ujNezet = loader.load();
+            Probe_controller teremController = loader.getController();
+            teremController.vetitesBeallitasa(vetites);
+            datumValaszto.getScene().setRoot(ujNezet);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    /**
+     * A vetítés termének FXML fájlja: a "Nagy terem" a nagy terem képernyőjét kapja,
+     * minden más terem a kis terem képernyőjét.
+     *
+     * @param vetites a vetítés
+     * @return az FXML elérési útja
+     */
+    static String teremFxml(Screening vetites) {
+        return "Nagy terem".equals(vetites.getRoom().getName())
+                ? "/META-INF/FXML-ek/FXMLNagyTerem.fxml"
+                : "/META-INF/FXML-ek/FXMLKisTerem.fxml";
     }
 
     /**
