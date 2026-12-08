@@ -1,8 +1,10 @@
 package org.example.controllers;
 
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Cursor;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
@@ -11,6 +13,7 @@ import javafx.scene.control.DateCell;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToggleButton;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import org.example.Backend;
 import org.example.model.Movie;
@@ -42,8 +45,45 @@ public class filmValasztoController {
                 setDisable(ures || nap.isBefore(LocalDate.now()));
             }
         });
+
+        datumValaszto.sceneProperty().addListener((obs, oldScene, newScene) -> {
+            if (newScene != null) {
+                javafx.application.Platform.runLater(() -> {
+                    Parent root = newScene.getRoot();
+                    root.applyCss();
+
+                    // Ha az egész képernyőn egyszerre csak egy időpont lehet kijelölve:
+                    javafx.scene.control.ToggleGroup kozosCsoport = new javafx.scene.control.ToggleGroup();
+
+                    for (Node node : root.lookupAll(".idpont-chip")) {
+                        if (node instanceof ToggleButton gomb) {
+                            gomb.setToggleGroup(kozosCsoport);
+                            formazdIdopontGombot(gomb);
+                        }
+                    }
+                });
+            }
+        });
     }
 
+    private void formazdIdopontGombot(ToggleButton gomb) {
+        gomb.setFocusTraversable(false);
+        gomb.setCursor(Cursor.HAND);
+
+        Runnable frissit = () -> {
+            if (gomb.isDisabled()) {
+                gomb.setStyle("-fx-background-color: #eceff1; -fx-text-fill: #90a4ae; -fx-background-radius: 6; -fx-border-color: #cfd8dc; -fx-border-radius: 6;");
+            } else if (gomb.isSelected()) {
+                gomb.setStyle("-fx-background-color: #1976d2; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6; -fx-border-color: #1565c0; -fx-border-radius: 6;");
+            } else {
+                gomb.setStyle("-fx-background-color: #f5f5f5; -fx-text-fill: #263238; -fx-background-radius: 6; -fx-border-color: #cfd8dc; -fx-border-radius: 6;");
+            }
+        };
+
+        gomb.selectedProperty().addListener((obs, oldVal, newVal) -> frissit.run());
+        gomb.disabledProperty().addListener((obs, oldVal, newVal) -> frissit.run());
+        frissit.run();
+    }
     @FXML
     void jegyfoglalas(ActionEvent event) {
         Pane kartya = (Pane) ((Button) event.getSource()).getParent();
