@@ -2,9 +2,11 @@ package org.example;
 
 import org.example.service.CustomerValidator;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
 
 @Entity
 public class Customer {
@@ -12,11 +14,11 @@ public class Customer {
     @Id
     @GeneratedValue
     private Integer id;
-    private static Integer customerCounter = 0; // ideiglenes megoldas amig nincs adatbazis
     private String firstName;
     private String lastName;
     private String mail;
     private String password;
+    @Enumerated(EnumType.STRING)
     private Discount discount;
 
     /**
@@ -34,7 +36,6 @@ public class Customer {
         setMail(mail);
         setPassword(password);
         this.discount = discount;
-        id = customerCounter++;
     }
 
 
@@ -51,7 +52,7 @@ public class Customer {
     }
 
     /**
-     * CSAK DEBUG CELRA HASZNALANDO! (kap id-t)
+     * CSAK DEBUG CELRA HASZNALANDO! (a JPA-nak kell az ures konstruktor; az id-t az adatbazis adja)
      */
     public Customer() {
         this("Gipsz", "Jakab", "gipsz.jakab@gmail.hu", "Jelszo123", Discount.none);
