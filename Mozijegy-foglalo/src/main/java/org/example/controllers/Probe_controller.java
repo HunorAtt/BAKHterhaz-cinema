@@ -12,7 +12,10 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import org.example.Backend;
 import org.example.model.Screening;
+import org.example.model.Ticket;
+import org.example.repository.TicketRepository;
 
 import java.io.IOException;
 import java.time.format.DateTimeFormatter;
@@ -47,9 +50,13 @@ public class Probe_controller {
     /** A bekattintott székek (sor, oszlop) a kattintás sorrendjében. */
     private final Set<FoglalasAllapot.Szek> kivalasztottSzekek = new LinkedHashSet<>();
 
+    /** Az adatbázisban már foglalt székek ennél a vetítésnél (szürkék, nem kattinthatók). */
+    private final Set<FoglalasAllapot.Szek> foglaltSzekek = new LinkedHashSet<>();
+
     /**
      * Átveszi a kiválasztott vetítést, és kitölti vele a képernyő fejlécét:
-     * a film címét, a vetítés időpontját és a film posztert.
+     * a film címét, a vetítés időpontját és a film posztert, majd szürkére színezi
+     * a vetítésre már foglalt székeket.
      *
      * @param vetites a kiválasztott vetítés
      */
@@ -59,6 +66,23 @@ public class Probe_controller {
         idopontLabel.setText(vetites.getStartTime().format(DateTimeFormatter.ofPattern("yyyy. MM. dd. HH:mm")));
         filmPoszterImageView.setImage(new Image(
                 getClass().getResource("/META-INF/kepek/" + vetites.getMovie().getPosterFile()).toExternalForm()));
+        foglaltSzekekBetoltese();
+    }
+
+    /** Lekéri az adatbázisból a vetítés eladott jegyeit, és szürkére állítja a hozzájuk tartozó székeket. */
+    private void foglaltSzekekBetoltese() {
+        foglaltSzekek.clear();
+        for (Ticket jegy : Backend.get(TicketRepository.class).findByScreeningId(vetites.getId())) {
+            FoglalasAllapot.Szek szek = new FoglalasAllapot.Szek(jegy.getRowNo() - 1, jegy.getSeatNo() - 1);
+            Button gomb = szekGombja(szek);
+            if (gomb == null) {
+                continue;
+            }
+            foglaltSzekek.add(szek);
+            szurkereAllit((ImageView) gomb.getGraphic());
+            gomb.setMouseTransparent(true);
+            gomb.setFocusTraversable(false);
+        }
     }
 
     /**
@@ -71,9 +95,9 @@ public class Probe_controller {
         vetitesBeallitasa(allapot.getVetites());
         kivalasztottSzekek.clear();
         for (FoglalasAllapot.Szek szek : allapot.getSzekek()) {
-            ImageView kep = szekKepe(szek);
-            if (kep != null) {
-                kijeloltreAllit(kep);
+            Button gomb = szekGombja(szek);
+            if (gomb != null && !foglaltSzekek.contains(szek)) {
+                kijeloltreAllit((ImageView) gomb.getGraphic());
                 kivalasztottSzekek.add(szek);
             }
         }
@@ -105,6 +129,9 @@ public class Probe_controller {
         ImageView aktualisSzek = (ImageView) melyikGomb.getGraphic();
         FoglalasAllapot.Szek szek = szekHelye(melyikGomb);
 
+        if (foglaltSzekek.contains(szek)) {
+            return;
+        }
         if (aktualisSzek.getEffect() == null) {
             kijeloltreAllit(aktualisSzek);
             kivalasztottSzekek.add(szek);
@@ -127,6 +154,13 @@ public class Probe_controller {
         szekKep.setEffect(foglalt);
     }
 
+    private static void szurkereAllit(ImageView szekKep) {
+        ColorAdjust szurke = new ColorAdjust();
+        szurke.setSaturation(-1.0);
+        szurke.setBrightness(0.2);
+        szekKep.setEffect(szurke);
+    }
+
     /** A gomb helye a teremben: a sor sorszáma a sorok között, az oszlop a sor gombjai között. */
     private FoglalasAllapot.Szek szekHelye(Button gomb) {
         Pane sor = (Pane) gomb.getParent();
@@ -135,7 +169,7 @@ public class Probe_controller {
         return new FoglalasAllapot.Szek(sorIndex, oszlopIndex);
     }
 
-    private ImageView szekKepe(FoglalasAllapot.Szek szek) {
+    private Button szekGombja(FoglalasAllapot.Szek szek) {
         if (szek.sor() < 0 || szek.sor() >= szekSorok.getChildren().size()) {
             return null;
         }
@@ -143,7 +177,7 @@ public class Probe_controller {
         if (szek.oszlop() < 0 || szek.oszlop() >= gombok.size()) {
             return null;
         }
-        return (ImageView) gombok.get(szek.oszlop()).getGraphic();
+        return gombok.get(szek.oszlop());
     }
 
     private static List<Button> szekGombok(Pane sor) {
