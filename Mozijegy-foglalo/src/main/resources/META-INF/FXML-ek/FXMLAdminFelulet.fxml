@@ -1,14 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
 
@@ -39,9 +43,53 @@
       <TabPane prefHeight="200.0" prefWidth="200.0" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
         <tabs>
           <Tab fx:id="filmekTab" text="Filmek kezelése">
-            <content>
-              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
-            </content>
+               <content>
+                  <HBox prefHeight="100.0" prefWidth="200.0" spacing="20.0">
+                     <padding>
+                        <Insets top="15.0" />
+                     </padding>
+                     <children>
+                        <VBox prefHeight="200.0" prefWidth="300.0" spacing="10.0" style="-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-background-radius: 6; -fx-border-radius: 6;">
+                           <padding>
+                              <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                           </padding>
+                           <children>
+                              <Label text="Új film felvétele">
+                                 <font>
+                                    <Font name="System Bold" size="16.0" />
+                                 </font>
+                              </Label>
+                              <Label text="Film címe:" />
+                              <TextField fx:id="filmCimField" promptText="Film címe" />
+                              <Label text="Hossz (perc): " />
+                              <TextField fx:id="filmHosszField" prefHeight="25.0" prefWidth="183.0" promptText="111" />
+                              <Label text="Korhatár: " />
+                              <ComboBox fx:id="korhatarCombo" editable="true" prefWidth="150.0" promptText="0">
+                                 <cursor>
+                                    <Cursor fx:constant="HAND" />
+                                 </cursor>
+                              </ComboBox>
+                              <Label text="Műfaj:" />
+                              <TextField fx:id="filmHosszField1" prefHeight="25.0" prefWidth="183.0" promptText="Dramedy" />
+                              <Label text="Poszter: " />
+                              <HBox prefHeight="29.0" prefWidth="268.0" spacing="60.0">
+                                 <children>
+                                    <TextField fx:id="poszertKepe" editable="false" promptText="Poszter útvonala" />
+                                    <Button mnemonicParsing="false" text="Tallózás" />
+                                 </children>
+                              </HBox>
+                              <Region prefHeight="200.0" prefWidth="200.0" />
+                              <HBox prefHeight="30.0" prefWidth="268.0" spacing="104.0">
+                                 <children>
+                                    <Button fx:id="filmMentesGomb" mnemonicParsing="false" onAction="#filmMentes" style="-fx-background-color: #2d88d8; -fx-background-radius: 6;" text="Hozzáadás" textFill="WHITE" />
+                                    <Button fx:id="filmResetGomb" mnemonicParsing="false" onAction="#filmReset" style="-fx-background-color: #2d88d8; -fx-background-radius: 6;" text="Mezők törlése" textFill="WHITE" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </content>
           </Tab>
           <Tab fx:id="vetitesekTab" text="Vetítések ütemezése">
             <content>
