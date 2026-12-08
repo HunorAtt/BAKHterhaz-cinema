@@ -9,7 +9,7 @@ public class Application extends javafx.application.Application {
 
         @Override
         public void start(Stage primaryStage) throws Exception {
-            Parent root = FXMLLoader.load(getClass().getResource("/META-INF/FXML-ek/FXMLNagyTerem.fxml"));
+            Parent root = FXMLLoader.load(getClass().getResource("/META-INF/FXML-ek/FXMLFilmValaszto.fxml"));
 
             primaryStage.setTitle("Mozijegy Foglaló");
             primaryStage.setScene(new Scene(root, 1000, 650));
