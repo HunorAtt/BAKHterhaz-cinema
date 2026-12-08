@@ -52,7 +52,7 @@
                                        </image>
                                     </ImageView>
                                  </children></HBox>
-                              <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                              <HBox fx:id="elsoIdo" alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="5.0">
                                  <children>
                                     <ToggleButton id="FXMLNagyTerem.fxml" mnemonicParsing="false" styleClass="idpont-chip" text="14:30">
                                        <toggleGroup>
@@ -110,7 +110,7 @@
                                     </ImageView>
                                  </children>
                               </HBox>
-                              <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                              <HBox fx:id="masodikIdo" alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="5.0">
                                  <children>
                                     <ToggleButton id="FXMLNagyTerem.fxml" mnemonicParsing="false" styleClass="idpont-chip" text="14:30">
                                        <padding>
@@ -170,7 +170,7 @@
                                     </ImageView>
                                  </children>
                               </HBox>
-                              <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                              <HBox fx:id="harmadikIdo" alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="5.0">
                                  <children>
                                     <ToggleButton id="FXMLNagyTerem.fxml" mnemonicParsing="false" styleClass="idpont-chip" text="14:30">
                                        <padding>
@@ -225,7 +225,7 @@
                                     </ImageView>
                                  </children>
                               </HBox>
-                              <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                              <HBox fx:id="negyedikIdo" alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="5.0">
                                  <children>
                                     <ToggleButton id="FXMLNagyTerem.fxml" mnemonicParsing="false" styleClass="idpont-chip" text="19:30">
                                        <padding>

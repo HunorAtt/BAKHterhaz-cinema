@@ -10,10 +10,16 @@ public class Application extends javafx.application.Application {
         @Override
         public void start(Stage primaryStage) throws Exception {
             Parent root = FXMLLoader.load(getClass().getResource("/META-INF/FXML-ek/FXMLFilmValaszto.fxml"));
-
             primaryStage.setTitle("Mozijegy Foglaló");
             primaryStage.setScene(new Scene(root, 1000, 650));
             primaryStage.show();
+
+            // Második ablak indítása
+            Parent masikRoot = FXMLLoader.load(getClass().getResource("/META-INF/FXML-ek/FXMLAdminFelulet.fxml"));
+            Stage masikStage = new Stage();
+            masikStage.setTitle("Admin felület");
+            masikStage.setScene(new Scene(masikRoot, 1000, 600));
+            masikStage.show();
         }
 
         /**

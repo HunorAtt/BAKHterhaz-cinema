@@ -65,7 +65,7 @@ public class LefoglalasController {
                 getClass().getResource(filmValasztoController.teremFxml(allapot.getVetites())));
         Parent teremNezet = loader.load();
 
-        Probe_controller teremController = loader.getController();
+        NagyteremController teremController = loader.getController();
         teremController.allapotVisszaallitasa(allapot);
 
         JegySzam.getScene().setRoot(teremNezet);
