@@ -41,8 +41,7 @@ public  class Probe_controller {
     public void vetitesBeallitasa(Screening vetites) {
         this.vetites = vetites;
         filmCimLabel.setText(vetites.getMovie().getTitle());
-        idopontLabel.setText(vetites.getStartTime().format(DateTimeFormatter.ofPattern("HH:mm")));
-        filmPoszterImageView.setImage(new Image(
+        idopontLabel.setText(vetites.getStartTime().format(DateTimeFormatter.ofPattern("yyyy. MM. dd. HH:mm")));        filmPoszterImageView.setImage(new Image(
                 getClass().getResource("/META-INF/kepek/" + vetites.getMovie().getPosterFile()).toExternalForm()));
     }
 
