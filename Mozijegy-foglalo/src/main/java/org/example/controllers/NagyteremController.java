@@ -27,7 +27,7 @@ import java.util.Set;
 /**
  * A nagy és a kis terem képernyőjének kontrollere (helyfoglalás).
  */
-public class Probe_controller {
+public class NagyteremController {
 
     @FXML
     private Label pontok;

@@ -1,6 +1,5 @@
 package org.example.controllers;
 
-import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -13,7 +12,6 @@ import javafx.scene.control.DateCell;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToggleButton;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import org.example.Backend;
 import org.example.model.Movie;
@@ -139,7 +137,7 @@ public class filmValasztoController {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(teremFxml(vetites)));
             Parent ujNezet = loader.load();
-            Probe_controller teremController = loader.getController();
+            NagyteremController teremController = loader.getController();
             teremController.vetitesBeallitasa(vetites);
             datumValaszto.getScene().setRoot(ujNezet);
         } catch (IOException e) {
