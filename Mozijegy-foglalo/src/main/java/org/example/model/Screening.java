@@ -1,4 +1,4 @@
-package org.example;
+package org.example.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -6,11 +6,10 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 
-import java.time.LocalTime;
+import java.time.LocalDateTime;
 
 /**
- * Egy vetítés: egy film, egy teremben, egy időpontban.
- * A felületen csak időpont van (dátum nincs), ezért startTime csak napi időpont.
+ * Egy vetítés: egy film, egy teremben, egy konkrét napon és időpontban.
  */
 @Entity
 public class Screening {
@@ -24,13 +23,13 @@ public class Screening {
     @ManyToOne
     @JoinColumn(nullable = false)
     private Room room;
-    /** pl. 19:30 */
-    private LocalTime startTime;
+    /** a vetítés kezdete (nap és időpont), pl. 2026-12-10 19:30 */
+    private LocalDateTime startTime;
 
     public Screening() {
     }
 
-    public Screening(Movie movie, Room room, LocalTime startTime) {
+    public Screening(Movie movie, Room room, LocalDateTime startTime) {
         this.movie = movie;
         this.room = room;
         this.startTime = startTime;
@@ -56,11 +55,11 @@ public class Screening {
         this.room = room;
     }
 
-    public LocalTime getStartTime() {
+    public LocalDateTime getStartTime() {
         return startTime;
     }
 
-    public void setStartTime(LocalTime startTime) {
+    public void setStartTime(LocalDateTime startTime) {
         this.startTime = startTime;
     }
 
