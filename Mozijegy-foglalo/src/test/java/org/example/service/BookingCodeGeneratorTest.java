@@ -68,9 +68,9 @@ class BookingCodeGeneratorTest {
     void isValidFormat_RejectsInvalidCodes() {
         assertTrue(generator.isValidFormat("ABCD2345"));
         assertFalse(generator.isValidFormat(null));
-        assertFalse(generator.isValidFormat("ABC234"));      // túl rövid
-        assertFalse(generator.isValidFormat("ABCD23456"));   // túl hosszú
-        assertFalse(generator.isValidFormat("ABCD0123"));    // tiltott '0' és '1'
-        assertFalse(generator.isValidFormat("abcd2345"));    // kisbetűk
+        assertFalse(generator.isValidFormat("ABC234"));
+        assertFalse(generator.isValidFormat("ABCD23456"));
+        assertFalse(generator.isValidFormat("ABCD0123"));
+        assertFalse(generator.isValidFormat("abcd2345"));
     }
 }
