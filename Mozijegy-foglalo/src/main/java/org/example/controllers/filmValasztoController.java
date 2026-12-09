@@ -6,12 +6,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Cursor;
 import javafx.scene.Node;
 import javafx.scene.Parent;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.DateCell;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.Label;
-import javafx.scene.control.ToggleButton;
+import javafx.scene.control.*;
 import javafx.scene.layout.Pane;
 import org.example.Backend;
 import org.example.model.Movie;
@@ -26,6 +21,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.Optional;
+
+import static javafx.scene.control.ButtonType.*;
 
 public class filmValasztoController {
 
@@ -62,6 +59,13 @@ public class filmValasztoController {
                 });
             }
         });
+    }
+
+    private void hibaUzenet(String uzenet) {
+        Alert alert = new Alert(Alert.AlertType.WARNING, uzenet, OK);
+        alert.setTitle("Figyelmeztetés");
+        alert.setHeaderText(null);
+        alert.showAndWait();
     }
 
     private void formazdIdopontGombot(ToggleButton gomb) {

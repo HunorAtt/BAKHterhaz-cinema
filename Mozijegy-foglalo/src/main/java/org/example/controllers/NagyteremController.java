@@ -189,4 +189,11 @@ public class NagyteremController {
         }
         return gombok;
     }
+
+    private void hibaUzenet(String uzenet) {
+        Alert alert = new Alert(Alert.AlertType.WARNING, uzenet, ButtonType.OK);
+        alert.setTitle("Figyelmeztetés");
+        alert.setHeaderText(null);
+        alert.showAndWait();
+    }
 }

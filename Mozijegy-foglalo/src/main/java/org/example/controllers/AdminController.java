@@ -182,6 +182,13 @@ public class AdminController {
         }
     }
 
+    private void hibaUzenet(String uzenet) {
+        Alert alert = new Alert(Alert.AlertType.WARNING, uzenet, ButtonType.OK);
+        alert.setTitle("Figyelmeztetés");
+        alert.setHeaderText(null);
+        alert.showAndWait();
+    }
+
     /**
      * Törli a foglalást az adatbázisból (a jegyei vele együtt törlődnek).
      *
