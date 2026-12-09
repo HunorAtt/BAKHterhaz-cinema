@@ -15,6 +15,7 @@ import org.example.model.Screening;
 import org.example.repository.MovieRepository;
 import org.example.repository.RoomRepository;
 import org.example.repository.ScreeningRepository;
+import org.example.service.ScreeningService;
 
 import java.io.IOException;
 import java.time.LocalDate;
@@ -25,6 +26,8 @@ import java.util.Optional;
 import static javafx.scene.control.ButtonType.*;
 
 public class filmValasztoController {
+
+    private final ScreeningService screeningService = new ScreeningService();
 
     @FXML
     private DatePicker datumValaszto;
@@ -41,13 +44,14 @@ public class filmValasztoController {
             }
         });
 
+        datumValaszto.valueProperty().addListener((obs, regiNap, ujNap) -> idosavokFrissitese());
+
         datumValaszto.sceneProperty().addListener((obs, oldScene, newScene) -> {
             if (newScene != null) {
                 javafx.application.Platform.runLater(() -> {
                     Parent root = newScene.getRoot();
                     root.applyCss();
 
-                    // Ha az egész képernyőn egyszerre csak egy időpont lehet kijelölve:
                     javafx.scene.control.ToggleGroup kozosCsoport = new javafx.scene.control.ToggleGroup();
 
                     for (Node node : root.lookupAll(".idpont-chip")) {
@@ -56,9 +60,33 @@ public class filmValasztoController {
                             formazdIdopontGombot(gomb);
                         }
                     }
+                    idosavokFrissitese();
                 });
             }
         });
+    }
+
+    private void idosavokFrissitese() {
+        if (datumValaszto.getScene() == null || datumValaszto.getValue() == null) {
+            return;
+        }
+        LocalDate valasztottNap = datumValaszto.getValue();
+        LocalDateTime most = LocalDateTime.now();
+
+        for (Node node : datumValaszto.getScene().getRoot().lookupAll(".idpont-chip")) {
+            if (node instanceof ToggleButton gomb) {
+                try {
+                    LocalTime ido = LocalTime.parse(gomb.getText().trim());
+                    boolean foglalhato = screeningService.isSlotBookable(valasztottNap, ido, most);
+                    gomb.setDisable(!foglalhato);
+                    if (!foglalhato && gomb.isSelected()) {
+                        gomb.setSelected(false);
+                    }
+                } catch (IllegalArgumentException e) {
+                    gomb.setDisable(true);
+                }
+            }
+        }
     }
 
     private void hibaUzenet(String uzenet) {
@@ -104,6 +132,18 @@ public class filmValasztoController {
         }
 
         LocalTime ido = LocalTime.parse(gomb.get().getText().trim());
+
+        try {
+            if (!screeningService.isSlotBookable(nap, ido, LocalDateTime.now())) {
+                figyelmeztetes("Erre az időpontra már nem lehet jegyet foglalni (kezdés előtt 15 perccel zárul).");
+                idosavokFrissitese();
+                return;
+            }
+        } catch (IllegalArgumentException e) {
+            figyelmeztetes(e.getMessage());
+            return;
+        }
+
         boolean nagyTerem = nagyTeremE(gomb.get());
 
         MovieRepository filmek = Backend.get(MovieRepository.class);
