@@ -154,11 +154,12 @@ osszes = 6000
 | Foglalási kód | 8 karakter, készlet: `ABCDEFGHJKLMNPQRSTUVWXYZ23456789` | `BookingCodeGenerator` |
 
 ```java
-String kod = BookingCodeGenerator.generateUnique(code -> !bookingRepo.existsByCode(code));
+BookingCodeGenerator generator = new BookingCodeGenerator();
+String kod = generator.generateUnique(code -> bookingRepo.existsByCode(code));
 // pl. "K7M3QX9A"
 
-boolean ok = BookingCodeGenerator.isValidFormat("K7M3QX9A"); // true
-boolean rossz = BookingCodeGenerator.isValidFormat("K7M30X9A"); // false (a 0 nincs a készletben)
+boolean ok = generator.isValidFormat("K7M3QX9A");    // true
+boolean rossz = generator.isValidFormat("K7M30X9A"); // false (a 0 nincs a készletben)
 ```
 
 > **Warning:** A UI állapotrekordja (`FoglalasAllapot.Szek(int sor, int oszlop)`) **0-indexelt**, míg az adatbázisba mentett `Ticket(screening, rowNo, seatNo, price)` **1-indexelt**. Konverzió nélkül eggyel eltolt széket mentesz.
@@ -191,7 +192,7 @@ Várt kimenet (Nagy terem, 26 eladott jegy):
 
 ```text
 szabad   = 100
-szazalek = 20.63
+szazalek = 20.6
 teli     = false
 ```
 
