@@ -18,6 +18,9 @@ import org.example.Backend;
 import org.example.model.Booking;
 import org.example.model.Ticket;
 import org.example.repository.BookingRepository;
+import org.example.repository.TicketRepository;
+import org.example.service.BookingCodeGenerator;
+import org.example.service.RoomOccupancyService;
 
 import java.time.format.DateTimeFormatter;
 import java.util.Comparator;
@@ -57,6 +60,9 @@ public class AdminController {
     @FXML
     private Label foglalasDarabLabel;
 
+    private final RoomOccupancyService occupancyService = new RoomOccupancyService();
+    private final BookingCodeGenerator codeGenerator = new BookingCodeGenerator();
+
     /** A foglalások tárolója, első használatkor a backendtől kérjük el. */
     BookingRepository tarolo;
 
@@ -84,12 +90,34 @@ public class AdminController {
         foglalasokTabla.setPlaceholder(new Label("Nincs megjeleníthető foglalás."));
         foglalasKeresoField.textProperty().addListener((figyelt, regi, uj) -> frissites());
 
+        foglalasokTabla.getSelectionModel().selectedItemProperty().addListener((obs, regi, kijelolt) -> {
+            if (kijelolt != null && kijelolt.getScreening() != null) {
+                try {
+                    List<Ticket> vetitesJegyei = Backend.get(TicketRepository.class)
+                            .findByScreeningId(kijelolt.getScreening().getId());
+                    int szabad = occupancyService.calculateAvailableSeats(kijelolt.getScreening(), vetitesJegyei);
+                    int osszes = occupancyService.calculateTotalCapacity(kijelolt.getScreening().getRoom());
+                    double szazalek = occupancyService.calculateOccupancyPercentage(kijelolt.getScreening(), vetitesJegyei);
+                    String statusz = occupancyService.isSoldOut(kijelolt.getScreening(), vetitesJegyei) ? " [TELT HÁZ]" : "";
+
+                    foglalasDarabLabel.setText(foglalasokTabla.getItems().size() + " foglalás  |  Kijelölt vetítés ("
+                            + kijelolt.getScreening().getRoom().getName() + "): "
+                            + szabad + "/" + osszes + " szabad hely (" + szazalek + "% telítettség)" + statusz);
+                } catch (IllegalArgumentException | IllegalStateException e) {
+                    foglalasDarabLabel.setText(foglalasokTabla.getItems().size() + " foglalás");
+                }
+            } else {
+                foglalasDarabLabel.setText(foglalasokTabla.getItems().size() + " foglalás");
+            }
+        });
+
         foglalasokTabla.sceneProperty().addListener((figyelt, regi, scene) -> {
             if (scene != null) {
                 ablakFigyelese(scene.getWindow());
                 scene.windowProperty().addListener((f, r, ablak) -> ablakFigyelese(ablak));
             }
         });
+
         frissites();
     }
 
@@ -148,6 +176,11 @@ public class AdminController {
         String szoveg = keresoszoveg == null ? "" : keresoszoveg.trim();
         if (szoveg.isEmpty()) {
             return tarolo().findAllByOrderByIdDesc();
+        }
+        if (codeGenerator.isValidFormat(szoveg.toUpperCase())) {
+            return tarolo().findByCode(szoveg.toUpperCase())
+                    .map(List::of)
+                    .orElseGet(List::of);
         }
         return tarolo().findByNameContainingIgnoreCaseOrScreeningMovieTitleContainingIgnoreCaseOrderByIdDesc(
                 szoveg, szoveg);
