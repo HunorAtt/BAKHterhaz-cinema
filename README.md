@@ -1,146 +1,146 @@
 # Mozijegy-foglaló
 
-A JavaFX desktop app for cinema ticket sales and booking administration. It embeds a Spring Boot backend with an in-memory H2 database. Visitors and cashiers pick seats in an interactive room view. Admins manage bookings from a separate window.
+JavaFX asztali alkalmazás mozijegy-értékesítéshez és foglalási adminisztrációhoz. Beágyazott Spring Boot backendet és memóriabeli H2 adatbázist használ. A látogatók és a pénztárosok interaktív teremnézetben választanak helyet, az adminisztrátorok pedig külön ablakban kezelik a foglalásokat.
 
-> **Note:** The app exposes no HTTP REST endpoints (there is no `@RestController`). JavaFX controllers access Spring beans through static methods on `org.example.Backend`. The embedded web server only serves the H2 console.
+> **Megjegyzés:** Az alkalmazás nem tesz közzé HTTP REST végpontokat (nincs `@RestController`). A JavaFX kontrollerek a Spring beaneket az `org.example.Backend` statikus metódusain keresztül érik el. A beágyazott webszerver kizárólag a H2 konzolt szolgálja ki.
 
 ---
 
-## Quickstart
+## Gyorsindítás
 
-Time to first run: under 3 minutes.
+Az első futtatásig szükséges idő: kevesebb mint 3 perc.
 
-### Prerequisites
+### Előfeltételek
 
-| Requirement | Version | Notes |
+| Követelmény | Verzió | Megjegyzés |
 | --- | --- | --- |
-| JDK | 24 | Set via `<java.version>24</java.version>` in `pom.xml` |
-| Apache Maven | Global install | The repo has no `mvnw` wrapper |
-| Spring Boot | 4.1.2 | Managed by `pom.xml` |
+| JDK | 24 | A `pom.xml`-ben: `<java.version>24</java.version>` |
+| Apache Maven | Globális telepítés | A repó nem tartalmaz `mvnw` wrappert |
+| Spring Boot | 4.1.2 | A `pom.xml` kezeli |
 | JavaFX | 21.0.1 | `javafx-controls`, `javafx-fxml` |
-| Database | H2 (in-memory) | `runtime` scope, no setup needed |
+| Adatbázis | H2 (memóriabeli) | `runtime` scope, nem kell beállítani |
 
-### 1. Go to the project root
+### 1. Lépjen a projekt gyökérkönyvtárába
 
 ```bash
 cd Mozijegy-foglalo
 ```
 
-### 2. Build and run the tests
+### 2. Fordítsa le a projektet és futtassa a teszteket
 
-Runs unit tests and end-to-end integration tests.
+Lefuttatja az egységteszteket és az end-to-end integrációs teszteket.
 
 ```bash
 mvn clean test
 ```
 
-### 3. Launch the desktop app
+### 3. Indítsa el az asztali alkalmazást
 
-Uses `javafx-maven-plugin:0.0.8`. Main class: `org.example.Application`.
+A `javafx-maven-plugin:0.0.8` pluginnal fut. Főosztály: `org.example.Application`.
 
 ```bash
 mvn javafx:run
 ```
 
-On launch, `Application.init()` starts the embedded Spring Boot backend (`Backend.start()`). `Application.start()` then opens two windows at once:
+Indításkor az `Application.init()` elindítja a beágyazott Spring Boot backendet (`Backend.start()`). Ezután az `Application.start()` egyszerre két ablakot nyit meg:
 
-| Window | Size |
+| Ablak | Méret |
 | --- | --- |
-| Mozijegy Foglaló (client) | 1000×650 px |
+| Mozijegy Foglaló (kliens) | 1000×650 px |
 | Admin felület (admin) | 1000×600 px |
 
-### 4. (Optional) Run the backend only
+### 4. (Opcionális) Csak a backend indítása
 
-Uses `spring-boot-maven-plugin`. Main class: `org.example.BackendApplication`.
+A `spring-boot-maven-plugin` pluginnal fut. Főosztály: `org.example.BackendApplication`.
 
 ```bash
 mvn spring-boot:run
 ```
 
-### 5. (Optional) Open the H2 console
+### 5. (Opcionális) A H2 konzol megnyitása
 
-Open `http://localhost:8089/h2-console` in a browser while the backend is running.
+A backend futása közben nyissa meg böngészőben a `http://localhost:8089/h2-console` címet.
 
-Use these connection values:
+Használja ezeket a kapcsolódási adatokat:
 
 ```text
 JDBC URL:  jdbc:h2:mem:mozijegydb
 User Name: sa
-Password:  (leave empty)
+Password:  (hagyja üresen)
 ```
 
-> **Note:** The database is in-memory with `ddl-auto=create-drop`. All data is dropped on shutdown and re-seeded from `data.sql` on every start.
+> **Megjegyzés:** Az adatbázis memóriabeli, `ddl-auto=create-drop` beállítással. Leállításkor minden adat elvész, és minden indításkor újra feltöltődik a `data.sql` alapján.
 
 ---
 
-## Configuration Reference
+## Konfigurációs referencia
 
-All runtime settings live in `Mozijegy-foglalo/src/main/resources/application.properties`. The repo contains no `.env` files and no `${...}` environment variable references.
+Minden futásidejű beállítás a `Mozijegy-foglalo/src/main/resources/application.properties` fájlban található. A repó nem tartalmaz `.env` fájlokat, és nincsenek benne `${...}` környezeti változó hivatkozások.
 
-| Key | Required | Default | Description |
+| Kulcs | Kötelező | Alapértelmezett érték | Leírás |
 | --- | --- | --- | --- |
-| `spring.application.name` | No | `Mozijegy-foglalo` | Spring Boot application name. |
-| `server.port` | No | `8089` | Port for the embedded web server and the H2 web console. |
-| `spring.datasource.url` | Yes | `jdbc:h2:mem:mozijegydb` | JDBC URL of the in-memory H2 database. |
-| `spring.datasource.username` | Yes | `sa` | Database username. |
-| `spring.datasource.password` | No | *(empty)* | Database password. |
-| `spring.jpa.hibernate.ddl-auto` | No | `create-drop` | Creates the schema on startup and drops it on shutdown. |
-| `spring.jpa.show-sql` | No | `true` | Prints generated SQL statements to the console. |
-| `spring.jpa.defer-datasource-initialization` | Yes | `true` | Ensures `data.sql` runs only after Hibernate has created the tables. |
-| `spring.sql.init.mode` | Yes | `always` | Runs the `data.sql` seed script on every startup. |
-| `spring.sql.init.encoding` | No | `UTF-8` | Character encoding of `data.sql`. |
-| `spring.h2.console.enabled` | No | `true` | Enables the H2 web console at `/h2-console`. |
+| `spring.application.name` | Nem | `Mozijegy-foglalo` | A Spring Boot alkalmazás neve. |
+| `server.port` | Nem | `8089` | A beágyazott webszerver és a H2 webes konzol portja. |
+| `spring.datasource.url` | Igen | `jdbc:h2:mem:mozijegydb` | A memóriabeli H2 adatbázis JDBC URL-je. |
+| `spring.datasource.username` | Igen | `sa` | Adatbázis-felhasználónév. |
+| `spring.datasource.password` | Nem | *(üres)* | Adatbázis-jelszó. |
+| `spring.jpa.hibernate.ddl-auto` | Nem | `create-drop` | Indításkor létrehozza, leállításkor eldobja az adatbázissémát. |
+| `spring.jpa.show-sql` | Nem | `true` | A generált SQL utasításokat kiírja a konzolra. |
+| `spring.jpa.defer-datasource-initialization` | Igen | `true` | Biztosítja, hogy a `data.sql` csak a Hibernate táblák létrehozása után fusson le. |
+| `spring.sql.init.mode` | Igen | `always` | Minden indításkor lefuttatja a `data.sql` kezdőadat-szkriptet. |
+| `spring.sql.init.encoding` | Nem | `UTF-8` | A `data.sql` karakterkódolása. |
+| `spring.h2.console.enabled` | Nem | `true` | Engedélyezi a H2 webes konzolt a `/h2-console` címen. |
 
-> **Warning:** Do not remove `spring.jpa.defer-datasource-initialization` or `spring.sql.init.mode`. Without them, seed data fails to load or loads before the tables exist.
+> **Figyelem:** Ne távolítsa el a `spring.jpa.defer-datasource-initialization` és a `spring.sql.init.mode` beállításokat. Nélkülük a kezdőadatok nem töltődnek be, vagy a táblák létrehozása előtt próbálnak betöltődni.
 
-> **Note:** `META-INF/persistence.xml` defines a separate persistence unit, `br.com.fredericci.pu` (`jdbc:h2:mem:my_database`). It exists only for the legacy `org.example.Customer` entity. The running JavaFX controllers do not use it. The app uses only the Spring Data JPA context configured above.
+> **Megjegyzés:** A `META-INF/persistence.xml` egy különálló perzisztencia-egységet, a `br.com.fredericci.pu`-t definiálja (`jdbc:h2:mem:my_database`). Ez kizárólag a régi `org.example.Customer` entitáshoz tartozik, a futó JavaFX kontrollerek nem használják. Az alkalmazás csak a fent konfigurált Spring Data JPA kontextust használja.
 
 ---
 
-## Core Usage & Examples
+## Alapvető használat és példák
 
-### Backend lifecycle
+### Backend életciklus
 
-Controllers use the static `Backend` helper to start, access, and stop the Spring context.
+A kontrollerek a statikus `Backend` segédosztállyal indítják, érik el és állítják le a Spring kontextust.
 
 ```java
-Backend.start();                                              // Starts the Spring context and loads data.sql
-MovieRepository movies = Backend.get(MovieRepository.class);  // Fetch a Spring bean
-Backend.stop();                                               // Closes the context and the H2 database
+Backend.start();                                              // Elindítja a Spring kontextust és betölti a data.sql-t
+MovieRepository movies = Backend.get(MovieRepository.class);  // Spring bean kikérése
+Backend.stop();                                               // Lezárja a kontextust és a H2 adatbázist
 ```
 
-### Seed data
+### Kezdőadatok
 
-On every startup, `data.sql` generates screenings for 7 days starting at `CURRENT_DATE` (`SYSTEM_RANGE(0, 6)`).
+Minden indításkor a `data.sql` 7 napra előre generálja a vetítéseket a `CURRENT_DATE` naptól kezdve (`SYSTEM_RANGE(0, 6)`).
 
-**Rooms**
+**Termek**
 
-| Room | Layout | Capacity |
+| Terem | Elrendezés | Férőhely |
 | --- | --- | --- |
-| Nagy terem | 7 rows × 18 seats | 126 |
-| Kis terem | 4 rows × 15 seats | 60 |
+| Nagy terem | 7 sor × 18 szék | 126 |
+| Kis terem | 4 sor × 15 szék | 60 |
 
-**Movies and daily time slots**
+**Filmek és napi idősávok**
 
-| Movie | Length | Age rating | Poster | Slots |
+| Film | Hossz | Korhatár | Plakát | Idősávok |
 | --- | --- | --- | --- | --- |
-| Bosszúállók: Doctor Doom ébredése | 151 min | 12+ | `Doom.png` | 14:30 (Nagy), 17:30 (Kis), 19:30 (Nagy), 21:00 (Kis) |
-| Az éhezők viadala: Az aratás hajnala | 158 min | 16+ | `Ehezok.png` | 14:30 (Nagy), 17:30 (Kis), 19:30 (Nagy), 21:00 (Kis) |
-| Az elrabolt lány | 151 min | 12+ | `elrabolt.png` | 14:30 (Nagy), 17:30 (Kis), 19:30 (Nagy) |
-| 28 évvel később – A csonttemplom | 109 min | 18+ | `28evvelkesobb.png` | 19:30 (Nagy), 21:00 (Nagy), 23:00 (Kis) |
+| Bosszúállók: Doctor Doom ébredése | 151 perc | 12+ | `Doom.png` | 14:30 (Nagy), 17:30 (Kis), 19:30 (Nagy), 21:00 (Kis) |
+| Az éhezők viadala: Az aratás hajnala | 158 perc | 16+ | `Ehezok.png` | 14:30 (Nagy), 17:30 (Kis), 19:30 (Nagy), 21:00 (Kis) |
+| Az elrabolt lány | 151 perc | 12+ | `elrabolt.png` | 14:30 (Nagy), 17:30 (Kis), 19:30 (Nagy) |
+| 28 évvel később – A csonttemplom | 109 perc | 18+ | `28evvelkesobb.png` | 19:30 (Nagy), 21:00 (Nagy), 23:00 (Kis) |
 
-### Booking flow
+### Foglalási folyamat
 
-1. **Pick a movie and a time slot.** Slots starting in under 15 minutes are disabled (`ScreeningService.isSlotBookable`).
-2. **Select 1–10 seats** in the room view (`BookingValidator`).
-3. **Choose a discount, then enter customer details and a payment method.** Totals come from `PricingService`, and input is checked by `CustomerValidator`.
-4. **Save.** A unique 8-character booking code is generated and the tickets are persisted.
+1. **Film és idősáv kiválasztása.** A 15 percnél hamarabb kezdődő idősávok le vannak tiltva (`ScreeningService.isSlotBookable`).
+2. **1–10 szék kiválasztása** a teremnézetben (`BookingValidator`).
+3. **Kedvezmény kiválasztása, majd az ügyféladatok és a fizetési mód megadása.** A végösszeget a `PricingService` számolja, a bevitelt a `CustomerValidator` ellenőrzi.
+4. **Mentés.** Az alkalmazás egyedi, 8 karakteres foglalási kódot generál, és elmenti a jegyeket.
 
-### Pricing
+### Árképzés
 
-`PricingService` uses a base ticket price of `2500` Ft (`BASE_TICKET_PRICE`).
+A `PricingService` alapjegyára `2500` Ft (`BASE_TICKET_PRICE`).
 
-| `Discount` | Unit price | Change |
+| `Discount` | Egységár | Változás |
 | --- | --- | --- |
 | `none` / `null` | 2500 Ft | 0% |
 | `student` | 2000 Ft | -20% |
@@ -155,122 +155,122 @@ int total = pricing.calculateTotalPrice(4, Discount.student);    // 4 * 2000
 System.out.println(unit + " / " + total);
 ```
 
-Expected output:
+Várt kimenet:
 
 ```text
 2000 / 8000
 ```
 
-> **Note:** `calculateTicketPrice(boolean isStudent, boolean isElderly)` exists only in the service layer and its unit test. The UI uses the `Discount` enum.
+> **Megjegyzés:** A `calculateTicketPrice(boolean isStudent, boolean isElderly)` metódus csak a service rétegben és annak unit tesztjében érhető el. A felület a `Discount` enumot használja.
 
-### Booking codes
+### Foglalási kódok
 
-`BookingCodeGenerator.generateUnique(Predicate<String>)` returns an 8-character code (`CODE_LENGTH = 8`). It draws from `ABCDEFGHJKLMNPQRSTUVWXYZ23456789`, which excludes the ambiguous `0`, `O`, `1`, and `I`. It makes at most 100 attempts to find a code the predicate accepts.
+A `BookingCodeGenerator.generateUnique(Predicate<String>)` 8 karakteres kódot ad vissza (`CODE_LENGTH = 8`). A kód a `ABCDEFGHJKLMNPQRSTUVWXYZ23456789` készletből áll, amely nem tartalmazza az összetéveszthető `0`, `O`, `1` és `I` karaktereket. Legfeljebb 100 próbálkozással keres olyan kódot, amelyet a predikátum elfogad.
 
 ```java
 String code = BookingCodeGenerator.generateUnique(c -> !bookingRepository.existsByCode(c));
 System.out.println(code + " valid=" + BookingCodeGenerator.isValidFormat(code));
 ```
 
-Expected output (the code value varies):
+Várt kimenet (a kód értéke változó):
 
 ```text
 K7XM2QPD valid=true
 ```
 
-> **Note:** `existsByCode` above is illustrative. Pass any predicate that returns `true` when the code is free. The real controllers wire this to the booking repository.
+> **Megjegyzés:** A fenti `existsByCode` csak szemléltető példa. Bármilyen predikátumot átadhat, amely `true` értéket ad, ha a kód szabad. A valódi kontrollerek ezt a foglalási repositoryhoz kötik.
 
-### Validation rules
+### Validációs szabályok
 
-| Component | Rule |
+| Komponens | Szabály |
 | --- | --- |
-| `BookingValidator` | 1 to 10 seats per booking (`MIN_SEATS_PER_BOOKING` / `MAX_SEATS_PER_BOOKING`). Enforces the 15-minute cutoff (`validateScreeningTime`) and rejects double bookings (`validateSeatsAvailable`). |
-| `AgeRatingValidator` | `Discount.child` is allowed only when `ageRating <= 12` (`MAX_CHILD_ALLOWED_AGE_RATING`). |
-| `CustomerValidator.validateBookingForm` | Splits the full name on whitespace. Name: `^[a-zA-ZáéíóöőúüűÁÉÍÓÖŐÚÜŰ\-\s]{2,50}$`. Email: `^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$`. Phone: `^(\+36\|06)[0-9]{8,9}$`. Payment method required. |
+| `BookingValidator` | Foglalásonként 1–10 szék (`MIN_SEATS_PER_BOOKING` / `MAX_SEATS_PER_BOOKING`). Érvényesíti a 15 perces zárási határidőt (`validateScreeningTime`), és elutasítja a dupla foglalásokat (`validateSeatsAvailable`). |
+| `AgeRatingValidator` | A `Discount.child` csak `ageRating <= 12` esetén engedélyezett (`MAX_CHILD_ALLOWED_AGE_RATING`). |
+| `CustomerValidator.validateBookingForm` | A teljes nevet szóköz mentén bontja. Név: `^[a-zA-ZáéíóöőúüűÁÉÍÓÖŐÚÜŰ\-\s]{2,50}$`. E-mail: `^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$`. Telefon: `^(\+36\|06)[0-9]{8,9}$`. A fizetési mód megadása kötelező. |
 
-> **Warning:** Seat indexing differs between layers. The UI state record `FoglalasAllapot.Szek(int sor, int oszlop)` is **0-indexed**. The persisted `Ticket(screening, rowNo, seatNo, price)` entity is **1-indexed**. Convert when working across the boundary.
+> **Figyelem:** A székindexelés rétegenként eltér. A felület állapotrekordja, a `FoglalasAllapot.Szek(int sor, int oszlop)` **0-indexelt**. Az adatbázisba mentett `Ticket(screening, rowNo, seatNo, price)` entitás **1-indexelt**. A két réteg határán konvertálni kell.
 
-### Occupancy
+### Teremtelítettség
 
-`RoomOccupancyService` provides `calculateTotalCapacity(Room)`, `calculateAvailableSeats(Screening, Collection<Ticket>)`, `calculateOccupancyPercentage(Screening, Collection<Ticket>)`, and `isSoldOut(Screening, Collection<Ticket>)`. It is used by `NagyteremController` and `AdminController`.
+A `RoomOccupancyService` ezeket a metódusokat biztosítja: `calculateTotalCapacity(Room)`, `calculateAvailableSeats(Screening, Collection<Ticket>)`, `calculateOccupancyPercentage(Screening, Collection<Ticket>)` és `isSoldOut(Screening, Collection<Ticket>)`. A `NagyteremController` és az `AdminController` használja.
 
-### Admin search
+### Admin keresés
 
-The admin search field behaves as follows:
+Az admin keresőmező működése:
 
-- **8 characters in valid code format:** runs an exact `findByCode()` lookup.
-- **Anything else:** runs a partial, case-insensitive search on the customer name or movie title.
-- **Window focus regained:** the bookings table reloads automatically.
+- **8 karakter, érvényes kódformátum:** pontos `findByCode()` keresést futtat.
+- **Minden más bevitel:** részleges, kis- és nagybetű-érzéketlen keresés a foglaló nevére vagy a film címére.
+- **Az ablak fókuszának visszanyerésekor:** a foglalási táblázat automatikusan újratöltődik.
 
-### Integration status of service classes
+### A service osztályok felületi integrációjának állapota
 
-| Class | UI status |
+| Osztály | Felületi állapot |
 | --- | --- |
-| `PricingService` | Wired into `LefoglalasController` |
-| `ScreeningService.isSlotBookable` | Wired into `filmValasztoController` |
-| `ScreeningService.isScreeningBookable`, `filterBookableScreenings` | Service layer and tests only |
-| `BookingValidator` | Wired into `NagyteremController`, `LefoglalasController` |
-| `AgeRatingValidator` | Wired into `LefoglalasController` |
-| `CustomerValidator.validateBookingForm` | Wired into `LefoglalasController.MentesGomb()` |
-| `CustomerValidator.validate(Customer)` | Service layer only (bookings do not instantiate `Customer`) |
-| `BookingCodeGenerator` | Wired into `LefoglalasController`, `AdminController` |
-| `RoomOccupancyService` | Wired into `NagyteremController`, `AdminController` |
+| `PricingService` | Bekötve a `LefoglalasController`-be |
+| `ScreeningService.isSlotBookable` | Bekötve a `filmValasztoController`-be |
+| `ScreeningService.isScreeningBookable`, `filterBookableScreenings` | Csak a service rétegben és a tesztekben |
+| `BookingValidator` | Bekötve a `NagyteremController`-be és a `LefoglalasController`-be |
+| `AgeRatingValidator` | Bekötve a `LefoglalasController`-be |
+| `CustomerValidator.validateBookingForm` | Bekötve a `LefoglalasController.MentesGomb()` metódusba |
+| `CustomerValidator.validate(Customer)` | Csak a service rétegben (a foglalás nem példányosít `Customer`-t) |
+| `BookingCodeGenerator` | Bekötve a `LefoglalasController`-be és az `AdminController`-be |
+| `RoomOccupancyService` | Bekötve a `NagyteremController`-be és az `AdminController`-be |
 
-> **Note:** `FXMLReklam.fxml` and the empty `ReklamController.java` are in the repo but are never loaded by any controller or by `Application`.
+> **Megjegyzés:** A `FXMLReklam.fxml` és az üres `ReklamController.java` jelen van a repóban, de sem kontroller, sem az `Application` osztály nem tölti be őket.
 
 ---
 
-## Troubleshooting & FAQ
+## Hibaelhárítás és GYIK
 
 ### 1. "A kivalasztott szek (X. sor, Y. szek) idokozben mar foglalt lett!"
 
-**Cause:** Another booking took the seat after you selected it (race condition). Both `NagyteremController.LefoglaltniAHelyet` (the Next button) and `LefoglalasController.MentesGomb` (the final save) re-query `TicketRepository.findByScreeningId()` before proceeding.
+**Ok:** Egy másik foglalás elvitte a széket, miután Ön kiválasztotta (race condition). A `NagyteremController.LefoglaltniAHelyet` (a Tovább gomb) és a `LefoglalasController.MentesGomb` (a végleges mentés) is újra lekérdezi a `TicketRepository.findByScreeningId()` metódust, mielőtt továbblépne.
 
-**Behavior:** A warning dialog appears. The room view reloads, and the newly taken seats are greyed out.
+**Működés:** Figyelmeztető ablak jelenik meg. A teremnézet újratöltődik, az időközben elkelt székek szürkék lesznek.
 
-**Fix:** Pick a different seat and continue.
+**Megoldás:** Válasszon másik széket, és folytassa.
 
 ### 2. "Erre a vetitesre mar nem lehet online jegyet foglalni (a kezdes elott 15 perccel zarul a foglalas)."
 
-**Cause:** The screening starts in under 15 minutes (`BOOKING_CUTOFF_MINUTES = 15`). If the app stays open past `startTime - 15 min`, `idosavokFrissitese()` disables the slot buttons. `BookingValidator` also blocks saving at later steps.
+**Ok:** A vetítés kezdetéig kevesebb mint 15 perc van hátra (`BOOKING_CUTOFF_MINUTES = 15`). Ha az alkalmazás nyitva marad a `startTime - 15 perc` időpont után, az `idosavokFrissitese()` letiltja az idősáv-gombokat. A későbbi lépéseknél a `BookingValidator` is megakadályozza a mentést.
 
-**Fix:** Choose a later screening.
+**Megoldás:** Válasszon későbbi vetítést.
 
-### 3. "16 even aluliaknak nem ajanlott filmre gyerekjegy nem valthato." (or `18`)
+### 3. "16 even aluliaknak nem ajanlott filmre gyerekjegy nem valthato." (vagy `18`)
 
-**Cause:** A child discount was selected for a film rated above 12 (`AgeRatingValidator`).
+**Ok:** 12-nél magasabb korhatárú filmre gyerekkedvezményt választott (`AgeRatingValidator`).
 
-**Behavior:** The `kedvezmenyBox` listener reverts the selection to the previous valid discount. The default is `"Normál (teljes ár)"`.
+**Működés:** A `kedvezmenyBox` figyelője visszaállítja a kiválasztást az előző érvényes kedvezményre. Az alapértelmezett érték `"Normál (teljes ár)"`.
 
-**Fix:** Use a non-child discount type, or choose a film rated 12 or below.
+**Megoldás:** Válasszon másik kedvezménytípust, vagy olyan filmet, amelynek korhatára legfeljebb 12.
 
-### 4. Kis terem seat layout mismatch (FXML vs. database)
+### 4. Kis terem székelrendezés eltérése (FXML és adatbázis)
 
-**Cause:** `data.sql` defines Kis terem as 4 rows × 15 seats (60). `FXMLKisTerem.fxml` is a trapezoid with 12, 14, 16, and 18 seat buttons in rows 1 to 4 (also 60 buttons). `NagyteremController.szekGombja()` maps seats by `VBox` child index, so the two layouts diverge:
+**Ok:** A `data.sql` a Kis termet 4 sorral és soronként 15 székkel (60) definiálja. A `FXMLKisTerem.fxml` trapéz alakú: az 1–4. sorban rendre 12, 14, 16 és 18 szék gomb van (szintén 60 gomb). A `NagyteremController.szekGombja()` a `VBox` gyermekelemeinek indexe alapján képezi le a székeket, ezért a két elrendezés eltér:
 
-- Seats in columns 13–15 of rows 1–2 have no UI button (`null`).
-- Seats 16–18 of rows 3–4 are clickable and can be saved to the database, even though the room defines only 15 seats per row.
+- Az 1–2. sor 13–15. oszlopába eső székekhez nincs UI gomb (`null`).
+- A 3–4. sor 16–18. székei kattinthatók és az adatbázisba menthetők, annak ellenére, hogy a terem soronként csak 15 széket definiál.
 
-> **Warning:** This mismatch can produce tickets that exceed the room's `rowCount * seatsPerRow` capacity (see the next item).
+> **Figyelem:** Ez az eltérés olyan jegyeket eredményezhet, amelyek meghaladják a terem `rowCount * seatsPerRow` kapacitását (lásd a következő pontot).
 
-**Fix:** Align either the `data.sql` room definition or the FXML layout so row and seat counts match.
+**Megoldás:** Igazítsa egymáshoz a `data.sql` teremdefinícióját és az FXML elrendezést, hogy a sor- és székszámok egyezzenek.
 
 ### 5. `IllegalStateException: Az eladott jegyek szama (X) meghaladja a terem kapacitasat (Y).`
 
-**Cause:** `RoomOccupancyService.calculateAvailableSeats()` found more `Ticket` rows for a screening than `Room.rowCount * Room.seatsPerRow`. Typical triggers are manual database edits or the Kis terem layout mismatch above.
+**Ok:** A `RoomOccupancyService.calculateAvailableSeats()` egy vetítéshez több `Ticket` rekordot talált, mint a `Room.rowCount * Room.seatsPerRow` érték. Tipikus kiváltó ok a kézi adatbázis-módosítás vagy a fenti Kis terem elrendezési eltérés.
 
-**Fix:** Remove the surplus tickets (for example, in the H2 console at `http://localhost:8089/h2-console`), or fix the layout mismatch. Restarting also clears the data, because the in-memory database is re-seeded on every start.
+**Megoldás:** Törölje a felesleges jegyeket (például a H2 konzolban a `http://localhost:8089/h2-console` címen), vagy javítsa az elrendezési eltérést. Az újraindítás is törli az adatokat, mivel a memóriabeli adatbázis minden indításkor újratöltődik.
 
-### 6. FAQ
+### 6. GYIK
 
-**Why is all my data gone after a restart?**
-The datasource is `jdbc:h2:mem:mozijegydb` with `ddl-auto=create-drop`, and `data.sql` re-seeds on every start. For persistence, change the JDBC URL to a file-based H2 URL and adjust `ddl-auto` and `spring.sql.init.mode`.
+**Miért tűnt el minden adat újraindítás után?**
+Az adatforrás `jdbc:h2:mem:mozijegydb`, `ddl-auto=create-drop` beállítással, és a `data.sql` minden indításkor újra feltölti az adatokat. Tartós tároláshoz cserélje a JDBC URL-t fájl alapú H2 URL-re, és módosítsa a `ddl-auto` és a `spring.sql.init.mode` értékét.
 
-**The H2 console isn't reachable.**
-Check that the backend is running, `spring.h2.console.enabled=true`, and nothing else is using port `8089` (`server.port`). The console runs on the same port as the embedded web server.
+**A H2 konzol nem érhető el.**
+Ellenőrizze, hogy fut-e a backend, hogy a `spring.h2.console.enabled=true` be van-e állítva, és hogy a `8089`-es portot (`server.port`) nem használja-e más program. A konzol a beágyazott webszerverrel azonos porton fut.
 
-**`./mvnw` fails with "No such file".**
-The repo ships no Maven wrapper. Install Maven globally and use `mvn`.
+**A `./mvnw` hibával áll le ("No such file").**
+A repó nem tartalmaz Maven wrappert. Telepítse globálisan a Mavent, és használja az `mvn` parancsot.
 
-**The admin search doesn't find my booking by code.**
-The exact-code lookup runs only when the input is a valid 8-character code. Codes use `ABCDEFGHJKLMNPQRSTUVWXYZ23456789` and never contain `0`, `O`, `1`, or `I`. Any other input falls back to a partial search on customer name or movie title.
+**Az admin keresés nem találja a foglalást kód alapján.**
+A pontos kódkeresés csak akkor fut le, ha a bevitel érvényes, 8 karakteres kód. A kódok a `ABCDEFGHJKLMNPQRSTUVWXYZ23456789` készletből állnak, és sosem tartalmaznak `0`, `O`, `1` vagy `I` karaktert. Minden más bevitel esetén részleges keresés fut a foglaló nevére vagy a film címére.
