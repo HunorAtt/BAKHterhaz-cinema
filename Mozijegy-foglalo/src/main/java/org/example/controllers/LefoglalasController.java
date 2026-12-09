@@ -15,20 +15,22 @@ import org.example.Discount;
 import org.example.model.Booking;
 import org.example.model.Ticket;
 import org.example.repository.BookingRepository;
+import org.example.repository.TicketRepository;
+import org.example.service.AgeRatingValidator;
+import org.example.service.BookingCodeGenerator;
+import org.example.service.BookingValidator;
+import org.example.service.CustomerValidator;
+import org.example.service.PricingService;
 
 import java.io.IOException;
-import java.security.SecureRandom;
+import java.util.List;
 
 public class LefoglalasController {
-
-    private static final int JEGY_AR = 2490;
-    private static final String KOD_KARAKTEREK = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
     @FXML
     private Label JegySzam;
     @FXML
     private Label JegySzam1;
-
     @FXML
     private Label JegySzam2;
 
@@ -41,8 +43,15 @@ public class LefoglalasController {
     @FXML
     private ComboBox<String> fizetesiModBox;
 
+    private final PricingService pricingService = new PricingService();
+    private final CustomerValidator customerValidator = new CustomerValidator();
+    private final BookingValidator bookingValidator = new BookingValidator();
+    private final AgeRatingValidator ageRatingValidator = new AgeRatingValidator();
+    private final BookingCodeGenerator codeGenerator = new BookingCodeGenerator();
+
     /** A teremképernyőtől kapott állapot (vetítés + székek), a "Vissza" gomb ezt adja vissza. */
     private FoglalasAllapot allapot;
+    private Discount kivalasztottKedvezmeny = Discount.none;
 
     @FXML
     public void initialize() {
@@ -51,11 +60,17 @@ public class LefoglalasController {
 
     public void adatAtadas(FoglalasAllapot allapot) {
         this.allapot = allapot;
+        arOsszesitesFrissitese();
+    }
+
+    private void arOsszesitesFrissitese() {
         int jegyekSzama = allapot.getSzekekSzama();
+        int egysegar = pricingService.calculateUnitPrice(kivalasztottKedvezmeny);
+        int vegosszeg = pricingService.calculateTotalPrice(jegyekSzama, kivalasztottKedvezmeny);
 
         JegySzam1.setText(jegyekSzama + " db");
-        JegySzam2.setText(jegyekSzama + " x " + JEGY_AR + " Ft");
-        JegySzam.setText(" " + (jegyekSzama * JEGY_AR) + " Ft");
+        JegySzam2.setText(jegyekSzama + " x " + egysegar + " Ft");
+        JegySzam.setText(" " + vegosszeg + " Ft");
     }
 
     /** "Vissza": ugyanahhoz a teremhez tér vissza, ugyanazokkal a bekattintott székekkel. */
@@ -72,57 +87,71 @@ public class LefoglalasController {
     }
 
     /**
-     * "Mentés": elmenti a foglalást a jegyekkel az adatbázisba, majd visszalép a kezdőoldalra (filmválasztó).
+     * "Mentés": validálja az adatokat, elmenti a foglalást a jegyekkel az adatbázisba,
+     * majd visszalép a kezdőoldalra (filmválasztó).
      */
     @FXML
     void MentesGomb(ActionEvent event) throws IOException {
-        foglalasMentese();
+        String nev = nevMezo.getText();
+        String email = emailMezo.getText();
+        String telefon = telefonMezo.getText();
+        String fizetesiMod = fizetesiModBox.getValue();
 
-        Alert alert = new Alert(Alert.AlertType.INFORMATION, "Sikeres lefoglalás!", ButtonType.OK);
-        alert.setTitle("Mozijegy Foglaló");
-        alert.setHeaderText(null);
-        alert.showAndWait();
+        try {
+            // 1. Ügyfél és fizetési mód validáció
+            customerValidator.validateBookingForm(nev, email, telefon, fizetesiMod);
 
-        Parent kezdooldal = FXMLLoader.load(getClass().getResource("/META-INF/FXML-ek/FXMLFilmValaszto.fxml"));
-        JegySzam.getScene().setRoot(kezdooldal);
+            // 2. Korhatár és kedvezmény összhangjának ellenőrzése
+            ageRatingValidator.validate(allapot.getVetites().getMovie(), kivalasztottKedvezmeny);
+
+            // 3. Vetítés időpont, székszám és dupla foglalás ellenőrzése mentés előtt
+            List<Ticket> meglevoJegyek = Backend.get(TicketRepository.class)
+                    .findByScreeningId(allapot.getVetites().getId());
+            bookingValidator.validateBooking(allapot.getVetites(), allapot.getSzekek(), meglevoJegyek);
+
+            // 4. Mentés egyedi foglalási kóddal
+            String kod = foglalasMentese(nev.trim(), email.trim(), telefon.trim(), fizetesiMod);
+
+            Alert alert = new Alert(Alert.AlertType.INFORMATION,
+                    "Sikeres lefoglalás!\nFoglalási kód: " + kod, ButtonType.OK);
+            alert.setTitle("Mozijegy Foglaló");
+            alert.setHeaderText(null);
+            alert.showAndWait();
+
+            Parent kezdooldal = FXMLLoader.load(getClass().getResource("/META-INF/FXML-ek/FXMLFilmValaszto.fxml"));
+            JegySzam.getScene().setRoot(kezdooldal);
+
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            Alert alert = new Alert(Alert.AlertType.WARNING, e.getMessage(), ButtonType.OK);
+            alert.setTitle("Hibás vagy hiányos adatok");
+            alert.setHeaderText(null);
+            alert.showAndWait();
+        }
     }
 
-    /**
-     * Elmenti a foglalást és a jegyeit.
-     *
-     * @return a foglalási kód
-     */
-    private String foglalasMentese() {
+    private String foglalasMentese(String nev, String email, String telefon, String fizetesiMod) {
         BookingRepository foglalasok = Backend.get(BookingRepository.class);
 
-        String kod;
-        do {
-            kod = ujKod();
-        } while (foglalasok.findByCode(kod).isPresent());
+        String kod = codeGenerator.generateUnique(k -> foglalasok.findByCode(k).isPresent());
+        int egysegar = pricingService.calculateUnitPrice(kivalasztottKedvezmeny);
+        int vegosszeg = pricingService.calculateTotalPrice(allapot.getSzekekSzama(), kivalasztottKedvezmeny);
 
-        Booking foglalas = new Booking(kod, allapot.getVetites(),
-                nevMezo.getText().trim(), emailMezo.getText().trim(), telefonMezo.getText().trim(),
-                fizetesiModBox.getValue(), Discount.none, allapot.getSzekekSzama() * JEGY_AR);
+        Booking foglalas = new Booking(
+                kod,
+                allapot.getVetites(),
+                nev,
+                email,
+                telefon,
+                fizetesiMod,
+                kivalasztottKedvezmeny,
+                vegosszeg
+        );
+
         for (FoglalasAllapot.Szek szek : allapot.getSzekek()) {
-            foglalas.addTicket(new Ticket(allapot.getVetites(), szek.sor() + 1, szek.oszlop() + 1, JEGY_AR));
+            foglalas.addTicket(new Ticket(allapot.getVetites(), szek.sor() + 1, szek.oszlop() + 1, egysegar));
         }
+
         foglalasok.save(foglalas);
         return kod;
-    }
-
-    private static String ujKod() {
-        SecureRandom random = new SecureRandom();
-        StringBuilder kod = new StringBuilder();
-        for (int i = 0; i < 8; i++) {
-            kod.append(KOD_KARAKTEREK.charAt(random.nextInt(KOD_KARAKTEREK.length())));
-        }
-        return kod.toString();
-    }
-
-    private void hibaUzenet(String uzenet) {
-        Alert alert = new Alert(Alert.AlertType.WARNING, uzenet, ButtonType.OK);
-        alert.setTitle("Figyelmeztetés");
-        alert.setHeaderText(null);
-        alert.showAndWait();
     }
 }
