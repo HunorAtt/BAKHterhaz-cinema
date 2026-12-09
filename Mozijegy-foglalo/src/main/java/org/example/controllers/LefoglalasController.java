@@ -27,6 +27,11 @@ import java.util.List;
 
 public class LefoglalasController {
 
+    private static final String KEDVEZMENY_NORMAL = "Normál (teljes ár)";
+    private static final String KEDVEZMENY_DIAK = "Diák (-20%)";
+    private static final String KEDVEZMENY_NYUGDIJAS = "Nyugdíjas (-25%)";
+    private static final String KEDVEZMENY_GYEREK = "Gyerek (-50%)";
+
     @FXML
     private Label JegySzam;
     @FXML
@@ -42,6 +47,8 @@ public class LefoglalasController {
     private TextField telefonMezo;
     @FXML
     private ComboBox<String> fizetesiModBox;
+    @FXML
+    private ComboBox<String> kedvezmenyBox;
 
     private final PricingService pricingService = new PricingService();
     private final CustomerValidator customerValidator = new CustomerValidator();
@@ -56,6 +63,30 @@ public class LefoglalasController {
     @FXML
     public void initialize() {
         fizetesiModBox.setItems(FXCollections.observableArrayList("Bankkártya", "Készpénz", "Átutalás"));
+
+        kedvezmenyBox.setItems(FXCollections.observableArrayList(
+                KEDVEZMENY_NORMAL,
+                KEDVEZMENY_DIAK,
+                KEDVEZMENY_NYUGDIJAS,
+                KEDVEZMENY_GYEREK
+        ));
+        kedvezmenyBox.setValue(KEDVEZMENY_NORMAL);
+
+        kedvezmenyBox.valueProperty().addListener((obs, regi, uj) -> {
+            Discount jelolt = kedvezmenyEnumma(uj);
+            if (allapot != null && allapot.getVetites() != null) {
+                try {
+                    ageRatingValidator.validate(allapot.getVetites().getMovie(), jelolt);
+                    kivalasztottKedvezmeny = jelolt;
+                    arOsszesitesFrissitese();
+                } catch (IllegalArgumentException e) {
+                    hibaUzenet(e.getMessage());
+                    kedvezmenyBox.setValue(regi != null ? regi : KEDVEZMENY_NORMAL);
+                }
+            } else {
+                kivalasztottKedvezmeny = jelolt;
+            }
+        });
     }
 
     public void adatAtadas(FoglalasAllapot allapot) {
@@ -64,6 +95,9 @@ public class LefoglalasController {
     }
 
     private void arOsszesitesFrissitese() {
+        if (allapot == null) {
+            return;
+        }
         int jegyekSzama = allapot.getSzekekSzama();
         int egysegar = pricingService.calculateUnitPrice(kivalasztottKedvezmeny);
         int vegosszeg = pricingService.calculateTotalPrice(jegyekSzama, kivalasztottKedvezmeny);
@@ -71,6 +105,18 @@ public class LefoglalasController {
         JegySzam1.setText(jegyekSzama + " db");
         JegySzam2.setText(jegyekSzama + " x " + egysegar + " Ft");
         JegySzam.setText(" " + vegosszeg + " Ft");
+    }
+
+    private static Discount kedvezmenyEnumma(String szoveg) {
+        if (szoveg == null) {
+            return Discount.none;
+        }
+        return switch (szoveg) {
+            case KEDVEZMENY_DIAK -> Discount.student;
+            case KEDVEZMENY_NYUGDIJAS -> Discount.elderly;
+            case KEDVEZMENY_GYEREK -> Discount.child;
+            default -> Discount.none;
+        };
     }
 
     /** "Vissza": ugyanahhoz a teremhez tér vissza, ugyanazokkal a bekattintott székekkel. */
@@ -98,18 +144,13 @@ public class LefoglalasController {
         String fizetesiMod = fizetesiModBox.getValue();
 
         try {
-            // 1. Ügyfél és fizetési mód validáció
             customerValidator.validateBookingForm(nev, email, telefon, fizetesiMod);
-
-            // 2. Korhatár és kedvezmény összhangjának ellenőrzése
             ageRatingValidator.validate(allapot.getVetites().getMovie(), kivalasztottKedvezmeny);
 
-            // 3. Vetítés időpont, székszám és dupla foglalás ellenőrzése mentés előtt
             List<Ticket> meglevoJegyek = Backend.get(TicketRepository.class)
                     .findByScreeningId(allapot.getVetites().getId());
             bookingValidator.validateBooking(allapot.getVetites(), allapot.getSzekek(), meglevoJegyek);
 
-            // 4. Mentés egyedi foglalási kóddal
             String kod = foglalasMentese(nev.trim(), email.trim(), telefon.trim(), fizetesiMod);
 
             Alert alert = new Alert(Alert.AlertType.INFORMATION,
@@ -122,10 +163,7 @@ public class LefoglalasController {
             JegySzam.getScene().setRoot(kezdooldal);
 
         } catch (IllegalArgumentException | IllegalStateException e) {
-            Alert alert = new Alert(Alert.AlertType.WARNING, e.getMessage(), ButtonType.OK);
-            alert.setTitle("Hibás vagy hiányos adatok");
-            alert.setHeaderText(null);
-            alert.showAndWait();
+            hibaUzenet(e.getMessage());
         }
     }
 
@@ -153,5 +191,12 @@ public class LefoglalasController {
 
         foglalasok.save(foglalas);
         return kod;
+    }
+
+    private void hibaUzenet(String uzenet) {
+        Alert alert = new Alert(Alert.AlertType.WARNING, uzenet, ButtonType.OK);
+        alert.setTitle("Hibás vagy hiányos adatok");
+        alert.setHeaderText(null);
+        alert.showAndWait();
     }
 }

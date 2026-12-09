@@ -12,14 +12,13 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-
 <StackPane xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controllers.LefoglalasController">
    <children>
       <AnchorPane centerShape="false" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="521.0" prefWidth="600.0" scaleShape="false" style="-fx-background-color: white; -fx-background-radius: 20;">
          <children>
-            <VBox layoutX="28.0" layoutY="91.0" prefHeight="338.0" prefWidth="271.0">
+            <VBox layoutX="28.0" layoutY="85.0" prefHeight="370.0" prefWidth="271.0" spacing="2.0">
                <children>
-                  <Label prefHeight="54.0" prefWidth="190.0" text="Személyes adatok" textAlignment="CENTER">
+                  <Label prefHeight="40.0" prefWidth="190.0" text="Személyes adatok" textAlignment="CENTER">
                      <font>
                         <Font name="Times New Roman Bold" size="22.0" />
                      </font>
@@ -32,19 +31,25 @@
                   <TextField fx:id="nevMezo" prefHeight="32.0" prefWidth="271.0" promptText="Minta Márton" />
                   <Label text="E-mail cím">
                      <font>
-                        <Font size="20.0" />
+                        <Font size="18.0" />
                      </font>
                   </Label>
                   <TextField fx:id="emailMezo" prefHeight="32.0" prefWidth="271.0" promptText="mintamarton@mail.com" />
                   <Label text="Telefonszám">
                      <font>
-                        <Font size="20.0" />
+                        <Font size="18.0" />
                      </font>
                   </Label>
                   <TextField fx:id="telefonMezo" prefHeight="32.0" prefWidth="271.0" promptText="+36 70 123 4567" />
+                  <Label text="Jegytípus / Kedvezmény">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </Label>
+                  <ComboBox fx:id="kedvezmenyBox" prefHeight="32.0" prefWidth="271.0" />
                   <Label text="Fizetési mód">
                      <font>
-                        <Font size="20.0" />
+                        <Font size="18.0" />
                      </font>
                   </Label>
                   <ComboBox fx:id="fizetesiModBox" prefHeight="32.0" prefWidth="271.0" promptText="Fizetési mód" />
