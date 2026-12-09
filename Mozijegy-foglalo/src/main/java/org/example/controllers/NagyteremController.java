@@ -5,7 +5,9 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.Image;
@@ -16,6 +18,8 @@ import org.example.Backend;
 import org.example.model.Screening;
 import org.example.model.Ticket;
 import org.example.repository.TicketRepository;
+import org.example.service.BookingValidator;
+import org.example.service.RoomOccupancyService;
 
 import java.io.IOException;
 import java.time.format.DateTimeFormatter;
@@ -47,6 +51,10 @@ public class NagyteremController {
 
     private Screening vetites;
 
+    private final BookingValidator bookingValidator = new BookingValidator();
+
+    private final RoomOccupancyService occupancyService = new RoomOccupancyService();
+
     /** A bekattintott székek (sor, oszlop) a kattintás sorrendjében. */
     private final Set<FoglalasAllapot.Szek> kivalasztottSzekek = new LinkedHashSet<>();
 
@@ -72,7 +80,9 @@ public class NagyteremController {
     /** Lekéri az adatbázisból a vetítés eladott jegyeit, és szürkére állítja a hozzájuk tartozó székeket. */
     private void foglaltSzekekBetoltese() {
         foglaltSzekek.clear();
-        for (Ticket jegy : Backend.get(TicketRepository.class).findByScreeningId(vetites.getId())) {
+        List<Ticket> eladottJegyek = Backend.get(TicketRepository.class).findByScreeningId(vetites.getId());
+
+        for (Ticket jegy : eladottJegyek) {
             FoglalasAllapot.Szek szek = new FoglalasAllapot.Szek(jegy.getRowNo() - 1, jegy.getSeatNo() - 1);
             Button gomb = szekGombja(szek);
             if (gomb == null) {
@@ -82,6 +92,15 @@ public class NagyteremController {
             szurkereAllit((ImageView) gomb.getGraphic());
             gomb.setMouseTransparent(true);
             gomb.setFocusTraversable(false);
+        }
+
+        try {
+            int szabad = occupancyService.calculateAvailableSeats(vetites, eladottJegyek);
+            double telitettseg = occupancyService.calculateOccupancyPercentage(vetites, eladottJegyek);
+            String alapIdopont = vetites.getStartTime().format(DateTimeFormatter.ofPattern("yyyy. MM. dd. HH:mm"));
+            idopontLabel.setText(alapIdopont + " (" + szabad + " szabad, " + telitettseg + "%)");
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            // Ha a terem adatai hiányosak, az alap időpont marad látható
         }
     }
 
@@ -107,6 +126,15 @@ public class NagyteremController {
     /** "Tovább": átlép a foglalási űrlapra, és magával viszi a vetítést és a székeket. */
     @FXML
     void LefoglaltniAHelyet(ActionEvent event) throws IOException {
+        try {
+            List<Ticket> aktualisJegyek = Backend.get(TicketRepository.class).findByScreeningId(vetites.getId());
+            bookingValidator.validateBooking(vetites, kivalasztottSzekek, aktualisJegyek);
+        } catch (IllegalArgumentException e) {
+            hibaUzenet(e.getMessage());
+            foglaltSzekekBetoltese(); // Frissíti a nézetet, ha időközben foglalt lett egy szék
+            return;
+        }
+
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/META-INF/FXML-ek/Lefoglalas.fxml"));
         Parent ujNezet = loader.load();
 
@@ -133,6 +161,10 @@ public class NagyteremController {
             return;
         }
         if (aktualisSzek.getEffect() == null) {
+            if (kivalasztottSzekek.size() >= BookingValidator.MAX_SEATS_PER_BOOKING) {
+                hibaUzenet("Egyszerre legfeljebb " + BookingValidator.MAX_SEATS_PER_BOOKING + " szék jelölhető ki.");
+                return;
+            }
             kijeloltreAllit(aktualisSzek);
             kivalasztottSzekek.add(szek);
         } else {
